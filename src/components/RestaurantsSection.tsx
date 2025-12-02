@@ -1,50 +1,68 @@
 import { Star } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 
-interface Restaurant {
-  name: string;
-  tags: string[];
-  rating: number;
-  description: string;
-}
+// interface Restaurant {
+//   name: string;
+//   tags: string[];
+//   rating: number;
+//   description: string;
+// }
 
-const restaurants: Restaurant[] = [
+const restaurants = [
   {
-    name: 'Spice Paradise',
-    tags: ['North Indian', 'Mughlai', 'Tandoor'],
+    name: "McDonald's",
     rating: 4.5,
-    description: 'Authentic North Indian flavors with tandoori dishes and rich curries.'
+    tags: ["North Indian", "Mughlai", "Tandoor"],
+    description: "Authentic North Indian flavors with tandoori dishes and rich curries.",
   },
   {
-    name: 'Dosa Corner',
-    tags: ['South Indian', 'Vegetarian', 'Healthy'],
+    name: "Dosa Corner",
     rating: 4.7,
-    description: 'Crisp dosas, fluffy idlis, and aromatic filter coffee.'
+    tags: ["South Indian", "Vegetarian", "Healthy"],
+    description: "Crisp dosas, fluffy idlis, and aromatic filter coffee.",
   },
   {
-    name: 'Pizza Hub',
-    tags: ['Italian', 'Fast Food', 'Pizza'],
+    name: "Pizza Hub",
     rating: 4.3,
-    description: 'Wood-fired pizzas with gooey cheese.'
+    tags: ["Italian", "Fast Food", "Pizza"],
+    description: "Wood-fired pizzas with gooey cheese.",
   },
   {
-    name: 'Burger Nation',
-    tags: ['American', 'Fast Food', 'Burgers'],
+    name: "Burger Nation",
     rating: 4.6,
-    description: 'Fresh ingredients and house special sauce.'
+    tags: ["American", "Fast Food", "Burgers"],
+    description: "Fresh ingredients and house special sauce.",
   },
   {
-    name: 'Wok Express',
-    tags: ['Chinese', 'Asian', 'Noodles'],
+    name: "Wok Express",
     rating: 4.4,
-    description: 'Authentic Chinese & Asian fusion dishes.'
+    tags: ["Chinese", "Asian", "Noodles"],
+    description: "Authentic Chinese & Asian fusion dishes.",
   },
   {
-    name: 'Cafe Delights',
-    tags: ['Cafe', 'Beverages', 'Desserts'],
+    name: "The Salt Cafe",
     rating: 4.8,
-    description: 'Coffee, refreshing beverages, heavenly desserts.'
-  }
+    tags: ["Cafe", "Beverages", "Desserts"],
+    description: "Coffee, refreshing beverages, heavenly desserts.",
+  },
+  {
+    name: "Masala Darbar Restaurant",
+    rating: 4.5,
+    tags: ["Mexican", "Street Food", "Spicy"],
+    description: "Authentic Mexican street tacos with vibrant flavors.",
+  },
+  {
+    name: "Burger King",
+    rating: 4.6,
+    tags: ["Indian", "Vegetarian", "Paneer"],
+    description: "Specializing in creamy paneer dishes and tandoori preparations.",
+  },
+  {
+    name: "Noodle King",
+    rating: 4.4,
+    tags: ["Asian", "Street Food", "Noodles"],
+    description: "Delicious Asian noodles and wok-tossed specialties.",
+  },
 ];
 
 const colors = ['bg-red-200', 'bg-green-200', 'bg-blue-200', 'bg-yellow-200', 'bg-purple-200', 'bg-pink-200'];
@@ -56,7 +74,10 @@ const getRestaurantImage = (restaurantName: string): string => {
     'Burger Nation': '/bureger.jpg',
     'Wok Express': '/wrk.jpg',
     'Spice Paradise': '/restorent1.jpg',
-    'Cafe Delights': '/restorent1.jpg'
+    'Cafe Delights': '/restorent1.jpg',
+     "Taco Fiesta": "dosa.jpg",
+    "Paneer House": "pizza.jpg",
+    "Noodle King": "wrk.jpg",
   };
   return imageMap[restaurantName] || '/restorent1.jpg';
 };

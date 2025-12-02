@@ -65,8 +65,8 @@ function StatsSection() {
             const Icon = stat.icon;
             return (
               <div key={index} className="text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-white bg-opacity-20 rounded-full mb-4">
-                  <Icon size={32} className="text-white" />
+                <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-white bg-opacity-100 rounded-full mb-4">
+                  <Icon size={32} className="text-red-500" />
                 </div>
                 <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2">
                   {counts[index].toLocaleString()}{stat.suffix}

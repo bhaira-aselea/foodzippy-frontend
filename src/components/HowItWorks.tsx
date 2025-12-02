@@ -59,7 +59,7 @@ function HowItWorks() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h1 className="text-5xl font-century-gothic font-bold text-gray-900 mb-3">How It Works</h1>
+          <h1 className="text-5xl font-belgiano font-bold text-purple-600 mb-3">How It Works</h1>
           <p className="text-lg text-gray-500">Get your favorite food in three simple steps</p>
         </div>
         
@@ -69,10 +69,10 @@ function HowItWorks() {
               key={index}
               className="step-card flex flex-col items-center text-center px-4"
             >
-              <div className="w-24 h-24 rounded-full bg-red-50 flex items-center justify-center mb-4">
+              <div className="w-24 h-24 rounded-full bg-red-100 flex items-center justify-center mb-4">
                 {step.icon}
               </div>
-              <span className="text-5xl font-semibold text-pink-200 mb-2">{step.number}</span>
+              <span className="text-5xl font-semibold text-pink-400 mb-2">{step.number}</span>
               <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
               <p className="text-gray-500">{step.description}</p>
             </div>

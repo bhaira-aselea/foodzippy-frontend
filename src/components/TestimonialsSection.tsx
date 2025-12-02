@@ -61,7 +61,7 @@ function TestimonialsSection() {
         </h2>
 
         <div className="relative">
-          <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-3xl shadow-xl p-8 sm:p-12 md:p-16">
+          <div className="bg-gray-100 rounded-3xl shadow-xl p-8 sm:p-12 md:p-16">
             <Quote size={48} className="text-yellow-500 mb-6 opacity-50" />
 
             <div className="transition-all duration-500">

@@ -28,7 +28,7 @@ function PartnershipSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-century-gothic sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Want to Join With us?
+            Want to Join us?
           </h2>
           <p className="text-lg sm:text-xl text-gray-600">
             Grow your business with us
@@ -51,7 +51,7 @@ function PartnershipSection() {
               >
                 <div className={`h-48 bg-gradient-to-br ${partner.color} flex items-center justify-center`}>
                   <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-xl">
-                    <Icon size={48} className="text-gray-700" />
+                    <Icon size={48} className="text-red" />
                   </div>
                 </div>
 

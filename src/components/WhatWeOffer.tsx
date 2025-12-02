@@ -33,7 +33,7 @@ function WhatWeOffer() {
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-century-gothic font-bold text-gray-900 mb-3">What We Offer</h2>
+          <h2 className="text-5xl font-belgiano font-bold text-purple-600 mb-3">What We Offer</h2>
           <p className="text-lg text-gray-500">Multiple ways to enjoy delicious food - all in one app</p>
         </div>
         
