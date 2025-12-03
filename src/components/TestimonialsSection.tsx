@@ -10,19 +10,19 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    quote: 'The subscription tiffin service is a game-changer for hostelers. Fresh, homely food every day without the hassle.',
+    quote: 'The subscription tiffin service is a game-changer for hostelers 🍱✨ — fresh, homely food every day without the hassle 👌🏽.',
     name: 'Rahul Verma',
     role: 'MBA Student',
     initials: 'RV'
   },
   {
-    quote: 'Late night study sessions are so much better now with quick and affordable food delivery. Foodzippy understands student life!',
+    quote: 'Late-night study sessions are so much better now with quick and affordable food delivery 🌙📚. Foodzippy actually understands student life 🍔⚡',
     name: 'Priya Sharma',
     role: 'Engineering Student',
     initials: 'PS'
   },
   {
-    quote: 'Finally a food delivery service that does not burn a hole in my pocket. The quality is excellent and delivery is super fast.',
+    quote: 'Finally, a food delivery service that doesn’t burn a hole in my pocket. The quality is excellent and the delivery is super fast 😊.',
     name: 'Arjun Singh',
     role: 'Medical Student',
     initials: 'AS'
@@ -56,7 +56,7 @@ function TestimonialsSection() {
   return (
     <section className="py-16 sm:py-24 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-century-gothic sm:text-4xl md:text-5xl font-bold text-gray-900 text-center mb-16">
+        <h2 className="text-3xl font-belgiano sm:text-4xl md:text-5xl font-bold text-purple-600 text-center mb-16">
           What Students Say About Us
         </h2>
 
