@@ -107,10 +107,20 @@ function Footer() {
             <p className="text-gray-400 mb-4 text-sm">Subscribe to get updates on offers</p>
             <div className="flex gap-2">
               <input
-                type="email"
-                placeholder="Your email"
-                className="flex-1 px-4 py-2 bg-gray-800 rounded-full text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-500"
-              />
+  type="email"
+  placeholder="Your email"
+  className="
+    flex-1 px-4 py-2 
+    bg-white 
+    text-black 
+    placeholder-gray-600 
+    rounded-full 
+    focus:outline-none 
+    focus:ring-2 
+    focus:ring-yellow-500
+  "
+/>
+
               <button className="bg-yellow-500 p-2 rounded-full hover:bg-yellow-600 transition-colors">
                 <Mail size={20} />
               </button>

@@ -12,13 +12,17 @@ function Navbar({ onOpenStoryPanel }: NavbarProps) {
   const colors = ['#E82335', '#F7C150'];
   const [bgIndex, setBgIndex] = useState(0);
 
-  // Auto-switch background every 3 seconds
+  // AUTO CHANGE BG
   useEffect(() => {
     const timer = setInterval(() => {
       setBgIndex((i) => (i + 1) % colors.length);
     }, 3000);
     return () => clearInterval(timer);
   }, []);
+
+  // AUTO TEXT COLOR (RED BG → WHITE TEXT, YELLOW BG → BLACK TEXT)
+  const textColor = bgIndex === 0 ? "text-white" : "text-black";
+  const iconColor = bgIndex === 0 ? "white" : "black";
 
   // Pick the correct logo based on background color
   const logoSrc = bgIndex === 1 ? "/foodzip2.png" : "/foodzip1.png";
@@ -51,58 +55,61 @@ function Navbar({ onOpenStoryPanel }: NavbarProps) {
           {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center space-x-8">
 
-          <button
-  onClick={onOpenStoryPanel}
-  className="text-black hover:text-black font-montserrat font-medium hover:bg-white px-5 py-2 rounded-full transition-all duration-300"
->
-  Our Story
-</button>
+            <button
+              onClick={onOpenStoryPanel}
+              className={`${textColor} hover:${textColor} font-montserrat font-medium hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300`}
+            >
+              Our Story
+            </button>
 
-<a
-  href="#services"
-  className="text-black hover:text-black font-montserrat hover:bg-white px-5 py-2 rounded-full transition-all duration-300 font-medium"
->
-  Services
-</a>
+            <a
+              href="#services"
+              className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300 font-medium`}
+            >
+              Services
+            </a>
 
-<a
-  href="#restaurants"
-  className="text-black hover:text-black font-montserrat hover:bg-white px-5 py-2 rounded-full transition-all duration-300 font-medium"
->
-  Restaurants
-</a>
+            <a
+              href="#restaurants"
+              className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300 font-medium`}
+            >
+              Restaurants
+            </a>
 
-<a
-  href="#how-it-works"
-  className="text-black hover:text-black font-montserrat hover:bg-white px-5 py-2 rounded-full transition-all duration-300 font-medium"
->
-  How It Works
-</a>
+            <a
+              href="#how-it-works"
+              className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300 font-medium`}
+            >
+              How It Works
+            </a>
 
-<button className="text-black hover:text-black font-montserrat transition-all hover:bg-white px-5 py-2 rounded-full duration-200 font-medium flex items-center gap-2">
-  <MapPin size={20} />
-  Choose your city
-</button>
+            <button
+              className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-200 font-medium flex items-center gap-2`}
+            >
+              <MapPin size={20} color={iconColor} />
+              Choose your city
+            </button>
 
-<button className="text-black hover:text-black font-montserrat hover:bg-white px-5 py-2 rounded-full transition-all duration-200 font-medium">
-  Order Soon
-</button>
-
+            <button
+              className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-200 font-medium`}
+            >
+              Order Soon
+            </button>
           </div>
 
           {/* MOBILE MENU BUTTON */}
           <div className="md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-white hover:text-yellow-100"
+              className={textColor}
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMobileMenuOpen ? <X size={24} color={iconColor} /> : <Menu size={24} color={iconColor} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* MOBILE MENU DROPDOWN */}
+      {/* MOBILE MENU */}
       {isMobileMenuOpen && (
         <div className="md:hidden bg-gradient-to-r from-yellow-200 to-orange-500 border-t border-yellow-500">
           <div className="px-4 pt-2 pb-3 space-y-1">
@@ -130,7 +137,7 @@ function Navbar({ onOpenStoryPanel }: NavbarProps) {
             </a>
 
             <button className="w-full px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium flex items-center gap-2">
-              <MapPin size={20} />
+              <MapPin size={20} color="white" />
               Choose your city
             </button>
 
