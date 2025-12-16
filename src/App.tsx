@@ -9,21 +9,26 @@ import Footer from './components/Footer';
 import OurStoryPanel from './components/OurStoryPanel';
 import WhatWeOffer from './components/WhatWeOffer';
 import HowItWorks from './components/HowItWorks';
+import FranchiseFormModal from './components/FranchiseFormModal';
 
 function App() {
   const [isStoryPanelOpen, setIsStoryPanelOpen] = useState(false);
+  const [isFranchiseFormOpen, setIsFranchiseFormOpen] = useState(false);
 
   useEffect(() => {
-    if (isStoryPanelOpen) {
+    if (isStoryPanelOpen || isFranchiseFormOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
     }
-  }, [isStoryPanelOpen]);
+  }, [isStoryPanelOpen, isFranchiseFormOpen]);
 
   return (
     <div className="min-h-screen bg-white">
-      <Navbar onOpenStoryPanel={() => setIsStoryPanelOpen(true)} />
+      <Navbar 
+        onOpenStoryPanel={() => setIsStoryPanelOpen(true)} 
+        onOpenFranchiseForm={() => setIsFranchiseFormOpen(true)} 
+      />
       <Hero />
       <WhatWeOffer />
       <HowItWorks />
@@ -33,6 +38,7 @@ function App() {
       <PartnershipSection />
       <Footer />
       <OurStoryPanel isOpen={isStoryPanelOpen} onClose={() => setIsStoryPanelOpen(false)} />
+      <FranchiseFormModal isOpen={isFranchiseFormOpen} onClose={() => setIsFranchiseFormOpen(false)} />
     </div>
   );
 }

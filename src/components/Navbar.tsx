@@ -3,9 +3,10 @@ import { Menu, X, MapPin } from 'lucide-react';
 
 interface NavbarProps {
   onOpenStoryPanel: () => void;
+  onOpenFranchiseForm: () => void;
 }
 
-function Navbar({ onOpenStoryPanel }: NavbarProps) {
+function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Background colors (RED first, YELLOW second)
@@ -75,6 +76,12 @@ function Navbar({ onOpenStoryPanel }: NavbarProps) {
             >
               Restaurants
             </a>
+            <button
+              onClick={onOpenFranchiseForm}
+              className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300 font-medium`}
+            >
+              Franchises
+            </button>
 
             <a
               href="#how-it-works"
@@ -132,6 +139,15 @@ function Navbar({ onOpenStoryPanel }: NavbarProps) {
               Restaurants
             </a>
 
+              <button
+              onClick={() => {
+                onOpenFranchiseForm();
+                setIsMobileMenuOpen(false);
+              }}
+              className="block w-full text-left px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium"
+            >
+              Franchises
+            </button>
             <a href="#how-it-works" className="block px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium">
               How It Works
             </a>
