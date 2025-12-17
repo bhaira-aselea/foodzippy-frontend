@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Facebook, Instagram, Mail } from 'lucide-react';
 
 
@@ -23,6 +24,8 @@ function XIcon({ size = 20, className = '' }: { size?: number; className?: strin
 }
 
 function Footer() {
+  const navigate = useNavigate();
+
   return (
     <footer className="bg-black text-white pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -99,6 +102,7 @@ function Footer() {
               <li><a href="#" className="text-gray-400 hover:text-yellow-500 transition-colors">Subscription Tiffin</a></li>
               <li><a href="#" className="text-gray-400 hover:text-yellow-500 transition-colors">Food Pickup</a></li>
               <li><a href="#" className="text-gray-400 hover:text-yellow-500 transition-colors">Drive Through</a></li>
+              <li><button onClick={() => navigate('/vendor-registration')} className="text-gray-400 hover:text-yellow-500 transition-colors">Vender Register</button></li>
             </ul>
           </div>
 

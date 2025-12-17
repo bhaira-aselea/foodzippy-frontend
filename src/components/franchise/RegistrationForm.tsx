@@ -1,0 +1,128 @@
+import { FormData } from '../../pages/FranchiseRegistration';
+import Section1 from './sections/Section1';
+import Section2 from './sections/Section2';
+import Section3 from './sections/Section3';
+import Section4 from './sections/Section4';
+import Section5 from './sections/Section5';
+import Section6 from './sections/Section6';
+import Section7 from './sections/Section7';
+
+interface RegistrationFormProps {
+  currentSection: number;
+  formData: FormData;
+  onUpdateSection: (section: keyof FormData, data: any) => void;
+  onNext: () => void;
+  onPrevious: () => void;
+  onSubmit: () => void;
+  sectionErrors?: { [key: number]: any };
+}
+
+function RegistrationForm({
+  currentSection,
+  formData,
+  onUpdateSection,
+  onNext,
+  onPrevious,
+  onSubmit,
+  sectionErrors = {},
+}: RegistrationFormProps) {
+  const currentErrors = sectionErrors[currentSection] || {};
+
+  const renderSection = () => {
+    switch (currentSection) {
+      case 1:
+        return (
+          <Section1
+            data={formData.section1}
+            onUpdate={(data: any) => onUpdateSection('section1', data)}
+            errors={currentErrors}
+          />
+        );
+      case 2:
+        return (
+          <Section2
+            data={formData.section2}
+            onUpdate={(data: any) => onUpdateSection('section2', data)}
+            errors={currentErrors}
+          />
+        );
+      case 3:
+        return (
+          <Section3
+            data={formData.section3}
+            onUpdate={(data: any) => onUpdateSection('section3', data)}
+            errors={currentErrors}
+          />
+        );
+      case 4:
+        return (
+          <Section4
+            data={formData.section4}
+            onUpdate={(data: any) => onUpdateSection('section4', data)}
+            errors={currentErrors}
+          />
+        );
+      case 5:
+        return (
+          <Section5
+            data={formData.section5}
+            onUpdate={(data: any) => onUpdateSection('section5', data)}
+            errors={currentErrors}
+          />
+        );
+      case 6:
+        return (
+          <Section6
+            data={formData.section6}
+            onUpdate={(data: any) => onUpdateSection('section6', data)}
+            errors={currentErrors}
+          />
+        );
+      case 7:
+        return (
+          <Section7
+            data={formData.section7}
+            onUpdate={(data: any) => onUpdateSection('section7', data)}
+            errors={currentErrors}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="animate-fade-in">
+      {renderSection()}
+
+      <div className="flex gap-4 mt-12">
+        {currentSection > 1 && (
+          <button
+            onClick={onPrevious}
+            className="flex-1 px-6 py-3 border-2 border-slate-300 text-slate-700 font-semibold rounded-lg hover:bg-slate-50 transition-colors"
+          >
+            Back
+          </button>
+        )}
+        {currentSection < 7 && (
+          <button
+            onClick={onNext}
+            className="flex-1 px-6 py-3 bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold rounded-lg hover:from-red-600 hover:to-orange-600 transition-all transform hover:scale-105 active:scale-95"
+          >
+            Next
+          </button>
+        )}
+        {currentSection === 7 && (
+          <button
+            onClick={onSubmit}
+            className="flex-1 px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold rounded-lg hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-105 active:scale-95"
+          >
+            Submit Registration
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default RegistrationForm;

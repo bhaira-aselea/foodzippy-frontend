@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import RestaurantsSection from './components/RestaurantsSection';
@@ -10,8 +11,9 @@ import OurStoryPanel from './components/OurStoryPanel';
 import WhatWeOffer from './components/WhatWeOffer';
 import HowItWorks from './components/HowItWorks';
 import FranchiseFormModal from './components/FranchiseFormModal';
+import FranchiseRegistration from './pages/FranchiseRegistration';
 
-function App() {
+function HomePage() {
   const [isStoryPanelOpen, setIsStoryPanelOpen] = useState(false);
   const [isFranchiseFormOpen, setIsFranchiseFormOpen] = useState(false);
 
@@ -40,6 +42,17 @@ function App() {
       <OurStoryPanel isOpen={isStoryPanelOpen} onClose={() => setIsStoryPanelOpen(false)} />
       <FranchiseFormModal isOpen={isFranchiseFormOpen} onClose={() => setIsFranchiseFormOpen(false)} />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/vendor-registration" element={<FranchiseRegistration />} />
+      </Routes>
+    </Router>
   );
 }
 

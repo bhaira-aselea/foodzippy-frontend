@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Menu, X, MapPin } from 'lucide-react';
 
 interface NavbarProps {
   onOpenStoryPanel: () => void;
-  onOpenFranchiseForm: () => void;
+  onOpenFranchiseForm?: () => void;
 }
 
 function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
@@ -141,7 +142,7 @@ function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
 
               <button
               onClick={() => {
-                onOpenFranchiseForm();
+                onOpenFranchiseForm?.();
                 setIsMobileMenuOpen(false);
               }}
               className="block w-full text-left px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium"
