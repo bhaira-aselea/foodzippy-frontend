@@ -69,6 +69,7 @@ const colors = ['bg-red-200', 'bg-green-200', 'bg-blue-200', 'bg-yellow-200', 'b
 
 const getRestaurantImage = (restaurantName: string): string => {
   const imageMap: { [key: string]: string } = {
+    "McDonald's": '/mcdonald.webp',
     'Dosa Corner': '/dosa.jpg',
     'Pizza Hub': '/pizza.jpg',
     'Burger Nation': '/bureger.jpg',
@@ -77,6 +78,7 @@ const getRestaurantImage = (restaurantName: string): string => {
     'Cafe Delights': '/restorent1.jpg',
      "Taco Fiesta": "dosa.jpg",
     "Paneer House": "pizza.jpg",
+    "Burger King": '/king.jpg',
     "Noodle King": "wrk.jpg",
   };
   return imageMap[restaurantName] || '/restorent1.jpg';
