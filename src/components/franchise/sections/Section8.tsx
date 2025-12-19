@@ -60,7 +60,7 @@ function loadGoogleMapsScript(apiKey: string): Promise<void> {
 
   googleMapsScriptLoading = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyAuEcDmVwMdCinL7kLMAUTTIK_bqjp46Sc&libraries=places`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places`;
     script.async = true;
     script.onload = () => resolve();
     script.onerror = () => reject(new Error('Failed to load Google Maps script'));

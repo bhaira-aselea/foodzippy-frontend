@@ -123,6 +123,7 @@ function RegistrationForm({
         )}
         {currentSection === 8 && (
           <button
+            type="button"
             onClick={onSubmit}
             className="flex-1 px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold rounded-lg hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-105 active:scale-95"
           >
