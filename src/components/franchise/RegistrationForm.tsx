@@ -6,6 +6,7 @@ import Section4 from './sections/Section4';
 import Section5 from './sections/Section5';
 import Section6 from './sections/Section6';
 import Section7 from './sections/Section7';
+import Section8 from './sections/Section8';
 
 interface RegistrationFormProps {
   currentSection: number;
@@ -86,6 +87,14 @@ function RegistrationForm({
             errors={currentErrors}
           />
         );
+      case 8:
+        return (
+          <Section8
+            data={formData.section8 as any}
+            onUpdate={(data: any) => onUpdateSection('section8', data)}
+            errors={currentErrors}
+          />
+        );
       default:
         return null;
     }
@@ -104,7 +113,7 @@ function RegistrationForm({
             Back
           </button>
         )}
-        {currentSection < 7 && (
+        {currentSection < 8 && (
           <button
             onClick={onNext}
             className="flex-1 px-6 py-3 bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold rounded-lg hover:from-red-600 hover:to-orange-600 transition-all transform hover:scale-105 active:scale-95"
@@ -112,7 +121,7 @@ function RegistrationForm({
             Next
           </button>
         )}
-        {currentSection === 7 && (
+        {currentSection === 8 && (
           <button
             onClick={onSubmit}
             className="flex-1 px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold rounded-lg hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-105 active:scale-95"

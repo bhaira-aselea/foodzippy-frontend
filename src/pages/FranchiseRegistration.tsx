@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import RegistrationLanding from '../components/franchise/RegistrationLanding';
 import RegistrationForm from '../components/franchise/RegistrationForm';
-import { validateSection1, validateSection2, validateSection3, validateSection4, validateSection5, validateSection6, validateSection7 } from '../utils/sectionValidation';
+import { validateSection1, validateSection2, validateSection3, validateSection4, validateSection5, validateSection6, validateSection7, validateSection8 } from '../utils/sectionValidation';
 
 export interface FormData {
   section1: {
@@ -45,6 +45,58 @@ export interface FormData {
   };
   section7: {
     remarks: string;
+  };
+  section8: {
+    // 1. Restaurant Information
+    restaurantName: string;
+    restaurantImage: File | null;
+    restaurantStatus: string;
+    rating: string;
+    approxDeliveryTime: string;
+    approxPriceForTwo: string;
+    certificateCode: string;
+    mobileNumber: string;
+    shortDescription: string;
+    services: string[];
+    isPureVeg: boolean;
+    isPopular: boolean;
+
+    // 2. Restaurant Delivery Information
+    deliveryChargeType: string;
+    fixedCharge: string;
+    dynamicCharge: string;
+    storeCharge: string;
+    deliveryRadius: string;
+    minimumOrderPrice: string;
+
+    // 3. Restaurant Admin Commission
+    commissionRate: string;
+
+    // 4. Restaurant Payout Information
+    bankName: string;
+    bankCode: string;
+    recipientName: string;
+    accountNumber: string;
+    paypalId: string;
+    upiId: string;
+
+    // 5. Restaurant Address Information (Google Maps)
+    searchLocation: string;
+    fullAddress: string;
+    pincode: string;
+    landmark: string;
+    latitude: string;
+    longitude: string;
+    city: string;
+    state: string;
+    mapType: 'roadmap' | 'satellite';
+
+    // 6. Restaurant Login Information
+    loginEmail: string;
+    loginPassword: string;
+
+    // 7. Restaurant Category Information
+    categories: string[];
   };
 }
 
@@ -92,6 +144,58 @@ const initialFormData: FormData = {
   },
   section7: {
     remarks: '',
+  },
+  section8: {
+    // 1. Restaurant Information
+    restaurantName: '',
+    restaurantImage: null,
+    restaurantStatus: '',
+    rating: '',
+    approxDeliveryTime: '',
+    approxPriceForTwo: '',
+    certificateCode: '',
+    mobileNumber: '',
+    shortDescription: '',
+    services: [],
+    isPureVeg: false,
+    isPopular: false,
+
+    // 2. Restaurant Delivery Information
+    deliveryChargeType: '',
+    fixedCharge: '',
+    dynamicCharge: '',
+    storeCharge: '',
+    deliveryRadius: '',
+    minimumOrderPrice: '',
+
+    // 3. Restaurant Admin Commission
+    commissionRate: '',
+
+    // 4. Restaurant Payout Information
+    bankName: '',
+    bankCode: '',
+    recipientName: '',
+    accountNumber: '',
+    paypalId: '',
+    upiId: '',
+
+    // 5. Restaurant Address Information (Google Maps)
+    searchLocation: '',
+    fullAddress: '',
+    pincode: '',
+    landmark: '',
+    latitude: '',
+    longitude: '',
+    city: '',
+    state: '',
+    mapType: 'roadmap',
+
+    // 6. Restaurant Login Information
+    loginEmail: '',
+    loginPassword: '',
+
+    // 7. Restaurant Category Information
+    categories: [],
   },
 };
 
@@ -171,7 +275,7 @@ function FranchiseRegistration() {
   const handleNextSection = () => {
     const isValid = validateCurrentSection();
     
-    if (isValid && currentSection < 7) {
+    if (isValid && currentSection < 8) {
       setCurrentSection((prev) => prev + 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -184,11 +288,11 @@ function FranchiseRegistration() {
     }
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     let allValid = true;
     const allErrors: { [key: number]: any } = {};
 
-    for (let i = 1; i <= 7; i++) {
+    for (let i = 1; i <= 8; i++) {
       let errors = {};
       switch (i) {
         case 1:
@@ -212,6 +316,9 @@ function FranchiseRegistration() {
         case 7:
           errors = validateSection7(formData.section7);
           break;
+        case 8:
+          errors = validateSection8(formData.section8);
+          break;
         default:
           break;
       }
@@ -226,6 +333,97 @@ function FranchiseRegistration() {
       const firstErrorSection = Object.keys(allErrors)[0];
       setCurrentSection(parseInt(firstErrorSection));
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const section8 = formData.section8;
+
+    console.log('=== SECTION 8 FORM DATA BEFORE SUBMIT ===');
+    console.log(JSON.stringify(section8, null, 2));
+
+    try {
+      const payload = new FormData();
+
+      // 1. Restaurant Information
+      if (section8.restaurantImage) {
+        payload.append('restaurantImage', section8.restaurantImage);
+      }
+      payload.append('restaurantName', section8.restaurantName);
+      payload.append('restaurantStatus', section8.restaurantStatus);
+      payload.append('rating', section8.rating);
+      payload.append('approxDeliveryTime', section8.approxDeliveryTime);
+      payload.append('approxPriceForTwo', section8.approxPriceForTwo);
+      payload.append('certificateCode', section8.certificateCode);
+      payload.append('mobileNumber', section8.mobileNumber);
+      payload.append('shortDescription', section8.shortDescription);
+
+      section8.services.forEach((service) => {
+        payload.append('services[]', service);
+      });
+
+      payload.append('isPureVeg', section8.isPureVeg ? 'true' : 'false');
+      payload.append('isPopular', section8.isPopular ? 'true' : 'false');
+
+      // 2. Restaurant Delivery Information
+      payload.append('deliveryChargeType', section8.deliveryChargeType);
+      payload.append('fixedCharge', section8.fixedCharge);
+      payload.append('dynamicCharge', section8.dynamicCharge);
+      payload.append('storeCharge', section8.storeCharge);
+      payload.append('deliveryRadius', section8.deliveryRadius);
+      payload.append('minimumOrderPrice', section8.minimumOrderPrice);
+
+      // 3. Restaurant Admin Commission
+      payload.append('commissionRate', section8.commissionRate);
+
+      // 4. Restaurant Payout Information
+      payload.append('bankName', section8.bankName);
+      payload.append('bankCode', section8.bankCode);
+      payload.append('recipientName', section8.recipientName);
+      payload.append('accountNumber', section8.accountNumber);
+      payload.append('paypalId', section8.paypalId);
+      payload.append('upiId', section8.upiId);
+
+      // 5. Restaurant Address Information (Google Maps)
+      payload.append('searchLocation', section8.searchLocation);
+      payload.append('fullAddress', section8.fullAddress);
+      payload.append('pincode', section8.pincode);
+      payload.append('landmark', section8.landmark);
+      payload.append('latitude', section8.latitude);
+      payload.append('longitude', section8.longitude);
+      if (section8.city) {
+        payload.append('city', section8.city);
+      }
+      if (section8.state) {
+        payload.append('state', section8.state);
+      }
+
+      // 6. Restaurant Login Information
+      payload.append('loginEmail', section8.loginEmail);
+      payload.append('loginPassword', section8.loginPassword);
+
+      // 7. Restaurant Category Information
+      section8.categories.forEach((category) => {
+        payload.append('categories[]', category);
+      });
+
+      const response = await fetch('/api/admin/restaurant', {
+        method: 'POST',
+        body: payload,
+      });
+
+      if (!response.ok) {
+        try {
+          const errorText = await response.text();
+          console.error('Failed to submit restaurant admin details', errorText);
+        } catch (error) {
+          console.error('Failed to submit restaurant admin details');
+        }
+        alert('Failed to submit restaurant details. Please try again.');
+        return;
+      }
+    } catch (error) {
+      console.error('Error submitting restaurant admin details', error);
+      alert('Failed to submit restaurant details. Please try again.');
       return;
     }
 
@@ -255,7 +453,7 @@ function FranchiseRegistration() {
           </button>
           <div className="text-center">
             <p className="text-sm font-medium text-slate-500">
-              Step {currentSection} of 7
+              Step {currentSection} of 8
             </p>
           </div>
           <div className="w-24" />
@@ -268,7 +466,7 @@ function FranchiseRegistration() {
           <div className="w-full bg-slate-200 rounded-full h-2">
             <div
               className="bg-gradient-to-r from-red-500 to-orange-500 h-2 rounded-full transition-all duration-300"
-              style={{ width: `${(currentSection / 7) * 100}%` }}
+              style={{ width: `${(currentSection / 8) * 100}%` }}
             />
           </div>
         </div>
