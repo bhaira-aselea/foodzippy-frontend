@@ -4,6 +4,8 @@ import { ChevronLeft } from 'lucide-react';
 import RegistrationLanding from '../components/franchise/RegistrationLanding';
 import RegistrationForm from '../components/franchise/RegistrationForm';
 import ValidationErrorModal from '../components/ValidationErrorModal';
+import SuccessToast from '../components/SuccessToast';
+import ErrorToast from '../components/ErrorToast';
 import { validateSection1, validateSection2, validateSection3, validateSection4, validateSection5, validateSection6, validateSection7, validateSection8 } from '../utils/sectionValidation';
 
 export interface FormData {
@@ -222,6 +224,9 @@ function FranchiseRegistration() {
   const [sectionErrors, setSectionErrors] = useState<{ [key: number]: any }>({});
   const [showValidationModal, setShowValidationModal] = useState(false);
   const [validationErrors, setValidationErrors] = useState<Array<{ section: string; fields: string[] }>>([]);
+  const [showSuccessToast, setShowSuccessToast] = useState(false);
+  const [showErrorToast, setShowErrorToast] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleStartRegistration = () => {
     setHasStarted(true);
@@ -369,8 +374,9 @@ function FranchiseRegistration() {
 
     const section8 = formData.section8;
 
-    console.log('=== SECTION 8 FORM DATA BEFORE SUBMIT ===');
+    console.log('=== SECTION 8 VENDOR REGISTRATION DATA ===');
     console.log(JSON.stringify(section8, null, 2));
+    console.log('==========================================');
 
     try {
       const payload = new FormData();
@@ -388,9 +394,8 @@ function FranchiseRegistration() {
       payload.append('mobileNumber', section8.mobileNumber);
       payload.append('shortDescription', section8.shortDescription);
 
-      section8.services.forEach((service) => {
-        payload.append('services[]', service);
-      });
+      // Services array
+      payload.append('services', JSON.stringify(section8.services));
 
       payload.append('isPureVeg', section8.isPureVeg ? 'true' : 'false');
       payload.append('isPopular', section8.isPopular ? 'true' : 'false');
@@ -427,44 +432,57 @@ function FranchiseRegistration() {
       if (section8.state) {
         payload.append('state', section8.state);
       }
+      payload.append('mapType', section8.mapType);
 
       // 6. Restaurant Login Information
       payload.append('loginEmail', section8.loginEmail);
       payload.append('loginPassword', section8.loginPassword);
 
-      // 7. Restaurant Category Information
-      section8.categories.forEach((category) => {
-        payload.append('categories[]', category);
+      // 7. Restaurant Categories
+      payload.append('categories', JSON.stringify(section8.categories));
+
+      // Submit to backend
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      
+      console.log('=== SUBMITTING TO BACKEND ===');
+      console.log(`Endpoint: ${apiUrl}/api/vendors/register`);
+      
+      const response = await fetch(`${apiUrl}/api/vendors/register`, {
+        method: 'POST',
+        body: payload,
       });
 
-      // Log the complete form data
-      console.log('=== FRANCHISE REGISTRATION SUBMISSION ===');
-      console.log(JSON.stringify(formData, null, 2));
-      console.log('==========================================');
+      const result = await response.json();
 
-      // Try API call but don't block on failure
-      try {
-        const response = await fetch('/api/admin/restaurant', {
-          method: 'POST',
-          body: payload,
-        });
-        if (response.ok) {
-          console.log('API submission successful');
+      if (response.ok && result.success) {
+        console.log('✅ Vendor registration successful');
+        console.log('Response:', result);
+        
+        // Show success toast
+        setShowSuccessToast(true);
+        
+        // Navigate to home after toast duration
+        setTimeout(() => {
+          navigate('/');
+        }, 2000);
+      } else {
+        console.error('❌ Registration failed:', result);
+        
+        // Check for specific error messages
+        const errorMsg = result.message || 'Registration failed. Please try again.';
+        
+        if (errorMsg.toLowerCase().includes('email already registered') || 
+            (errorMsg.toLowerCase().includes('email') && errorMsg.toLowerCase().includes('exist'))) {
+          setErrorMessage('This email is already registered!\n\nPlease use a different email address to register your restaurant.');
         } else {
-          console.log('API not available - data logged to console');
+          setErrorMessage(errorMsg);
         }
-      } catch (apiError) {
-        console.log('API not available - data logged to console');
+        setShowErrorToast(true);
       }
-
-      // Show success dialog
-      alert('Form submitted successfully! Your registration has been received.');
-      
-      // Navigate to home page
-      navigate('/');
     } catch (error) {
-      console.error('Error during submission', error);
-      alert('Something went wrong. Please try again.');
+      console.error('❌ Error during submission:', error);
+      setErrorMessage('Network error occurred!\n\nPlease check your internet connection and try again.');
+      setShowErrorToast(true);
     }
   };
 
@@ -524,6 +542,22 @@ function FranchiseRegistration() {
         onClose={() => setShowValidationModal(false)}
         errors={validationErrors}
       />
+
+      {/* Success Toast */}
+      {showSuccessToast && (
+        <SuccessToast
+          message="Registration submitted successfully! Your vendor request has been received and is pending approval."
+          onClose={() => setShowSuccessToast(false)}
+        />
+      )}
+
+      {/* Error Toast */}
+      {showErrorToast && (
+        <ErrorToast
+          message={errorMessage}
+          onClose={() => setShowErrorToast(false)}
+        />
+      )}
     </div>
   );
 }
