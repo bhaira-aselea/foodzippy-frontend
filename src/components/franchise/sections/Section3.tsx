@@ -51,7 +51,7 @@ function Section3({ data, onUpdate, errors = {} }: Section3Props) {
             type="tel"
             value={data.primaryContactMobile}
             onChange={(e) => handleChange('primaryContactMobile', e.target.value)}
-            placeholder="+91 XXXXX XXXXX"
+            placeholder="XXXXX XXXXX"
             className={`w-full px-4 py-3 text-lg border-2 rounded-lg focus:outline-none transition-colors ${
               errors.primaryContactMobile ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
             }`}

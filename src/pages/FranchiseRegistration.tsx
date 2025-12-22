@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import RegistrationLanding from '../components/franchise/RegistrationLanding';
 import RegistrationForm from '../components/franchise/RegistrationForm';
+import ValidationErrorModal from '../components/ValidationErrorModal';
 import { validateSection1, validateSection2, validateSection3, validateSection4, validateSection5, validateSection6, validateSection7, validateSection8 } from '../utils/sectionValidation';
 
 export interface FormData {
@@ -219,6 +220,8 @@ function FranchiseRegistration() {
   const [hasStarted, setHasStarted] = useState(false);
   const [currentSection, setCurrentSection] = useState(1);
   const [sectionErrors, setSectionErrors] = useState<{ [key: number]: any }>({});
+  const [showValidationModal, setShowValidationModal] = useState(false);
+  const [validationErrors, setValidationErrors] = useState<Array<{ section: string; fields: string[] }>>([]);
 
   const handleStartRegistration = () => {
     setHasStarted(true);
@@ -332,6 +335,31 @@ function FranchiseRegistration() {
       console.log('=== VALIDATION ERRORS ===');
       console.log(JSON.stringify(allErrors, null, 2));
       console.log('=========================');
+      
+      // Format errors for the modal
+      const formattedErrors: Array<{ section: string; fields: string[] }> = [];
+      
+      Object.keys(allErrors).forEach((sectionKey) => {
+        const sectionNum = parseInt(sectionKey);
+        const sectionErrors = allErrors[sectionNum];
+        const fields: string[] = [];
+        
+        Object.keys(sectionErrors).forEach((fieldKey) => {
+          const errorText = sectionErrors[fieldKey];
+          // Convert camelCase to readable format
+          const fieldName = fieldKey.replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
+          fields.push(`${fieldName}: ${errorText}`);
+        });
+        
+        formattedErrors.push({
+          section: `Section ${sectionNum}`,
+          fields
+        });
+      });
+      
+      setValidationErrors(formattedErrors);
+      setShowValidationModal(true);
+      
       setSectionErrors(allErrors);
       const firstErrorSection = Object.keys(allErrors)[0];
       setCurrentSection(parseInt(firstErrorSection));
@@ -489,6 +517,13 @@ function FranchiseRegistration() {
           sectionErrors={sectionErrors}
         />
       </div>
+
+      {/* Validation Error Modal */}
+      <ValidationErrorModal
+        isOpen={showValidationModal}
+        onClose={() => setShowValidationModal(false)}
+        errors={validationErrors}
+      />
     </div>
   );
 }

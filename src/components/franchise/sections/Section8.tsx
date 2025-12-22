@@ -88,7 +88,7 @@ function Section8({ data, onUpdate, errors = {} }: Section8Props) {
     }
 
     let cancelled = false;
-
+    console.log("data inside the map", data)
     loadGoogleMapsScript(apiKey)
       .then(() => {
         if (cancelled) return;
@@ -99,7 +99,7 @@ function Section8({ data, onUpdate, errors = {} }: Section8Props) {
         const initialCenter = hasCoords
           ? { lat: parseFloat(data.latitude), lng: parseFloat(data.longitude) }
           : { lat: 28.6139, lng: 77.209 };
-
+          console.log('Initial Center:', initialCenter);
         const map = new google.maps.Map(mapRef.current, {
           center: initialCenter,
           zoom: 15,
@@ -416,12 +416,12 @@ function Section8({ data, onUpdate, errors = {} }: Section8Props) {
             </div>
 
             <div>
-              <label className="block text-lg font-semibold text-slate-900 mb-3">Mobile Number (with country code)</label>
+              <label className="block text-lg font-semibold text-slate-900 mb-3">Mobile Number </label>
               <input
                 type="text"
                 value={data.mobileNumber}
                 onChange={(e) => handleFieldChange('mobileNumber', e.target.value)}
-                placeholder="e.g., +91 98765 43210"
+                placeholder="e.g.,98765 43210"
                 className={`w-full px-4 py-3 text-lg border-2 rounded-lg focus:outline-none transition-colors ${
                   errors.mobileNumber ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
                 }`}
@@ -711,7 +711,7 @@ function Section8({ data, onUpdate, errors = {} }: Section8Props) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-lg font-semibold text-slate-900 mb-3">Delivery Charge Type</label>
+            <label className="block text-lg font-semibold text-slate-900 mb-3">Delivery Charge Type <span className="text-slate-500 font-normal">(Fill Fixed & Dynamic)</span></label>
             <select
               value={data.deliveryChargeType}
               onChange={(e) => handleFieldChange('deliveryChargeType', e.target.value)}

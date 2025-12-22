@@ -68,7 +68,7 @@ function Section2({ data, onUpdate, errors = {} }: Section2Props) {
             type="tel"
             value={data.ownerMobile}
             onChange={(e) => handleChange('ownerMobile', e.target.value)}
-            placeholder="+91 XXXXX XXXXX"
+            placeholder="XXXXX XXXXX"
             className={`w-full px-4 py-3 text-lg border-2 rounded-lg focus:outline-none transition-colors ${
               errors.ownerMobile ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
             }`}
@@ -80,13 +80,13 @@ function Section2({ data, onUpdate, errors = {} }: Section2Props) {
 
         <div>
           <label className="block text-lg font-semibold text-slate-900 mb-3">
-            Additional Mobile Number <span className="text-slate-500 font-normal">(Optional)</span>
+            Additional Mobile Number <span className="text-slate-500 font-normal">(Mandatory)</span>
           </label>
           <input
             type="tel"
             value={data.additionalMobile}
             onChange={(e) => handleChange('additionalMobile', e.target.value)}
-            placeholder="+91 XXXXX XXXXX"
+            placeholder="XXXXX XXXXX"
             className="w-full px-4 py-3 text-lg border-2 border-slate-300 rounded-lg focus:outline-none focus:border-red-500 transition-colors"
           />
         </div>
