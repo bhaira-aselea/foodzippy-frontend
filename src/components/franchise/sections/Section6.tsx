@@ -3,6 +3,7 @@ interface Section6Data {
   zomatoMonths: string;
   swiggyListed: string;
   swiggyMonths: string;
+  remarks: string;
 }
 
 interface Section6Props {
@@ -119,6 +120,30 @@ function Section6({ data, onUpdate, errors = {} }: Section6Props) {
                 )}
               </div>
             )}
+          </div>
+        </div>
+
+        <div className="border-2 border-slate-300 rounded-lg p-6">
+          <h3 className="text-xl font-semibold text-slate-900 mb-4">Additional Information</h3>
+          <div>
+            <label className="block text-lg font-semibold text-slate-900 mb-3">
+              Additional Remarks or Notes
+            </label>
+            <textarea
+              value={data.remarks}
+              onChange={(e) => handleChange('remarks', e.target.value)}
+              placeholder="Share any additional remarks, special requests, or notes about your restaurant..."
+              rows={8}
+              className={`w-full px-4 py-3 text-lg border-2 rounded-lg focus:outline-none transition-colors resize-none ${
+                errors.remarks ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
+              }`}
+            />
+            {errors.remarks && (
+              <p className="text-red-500 text-sm mt-2">{errors.remarks}</p>
+            )}
+            <p className="text-sm text-slate-500 mt-2">
+              {(data.remarks || '').length} characters
+            </p>
           </div>
         </div>
       </div>

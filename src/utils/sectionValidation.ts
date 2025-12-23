@@ -168,10 +168,10 @@ export const validateSection6 = (data: any): SectionErrors => {
 
 export const validateSection7 = (data: any): SectionErrors => {
   const errors: SectionErrors = {};
-  if (!validateRequiredField(data.remarks)) {
-    errors.remarks = 'Please enter remarks or notes';
+  if (!validateRequiredField(data.agentName)) {
+    errors.agentName = 'Agent name is required';
   }
-
+ console.log("Section 7 data", data);
   return errors;
 };
 
