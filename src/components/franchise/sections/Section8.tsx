@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Section8Data {
   restaurantName: string;
@@ -76,6 +76,17 @@ function Section8({ data, onUpdate, errors = {} }: Section8Props) {
   const mapInstanceRef = useRef<any>(null);
   const markerRef = useRef<any>(null);
   const dataRef = useRef<Section8Data>(data);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    // Detect mobile device
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     dataRef.current = data;
@@ -446,31 +457,54 @@ function Section8({ data, onUpdate, errors = {} }: Section8Props) {
 
           <div>
             <label className="block text-lg font-semibold text-slate-900 mb-3">Restaurant Services</label>
-            <select
-              multiple
-              value={data.services}
-              onChange={() => {}}
-              className={`w-full px-4 py-3 text-lg border-2 rounded-lg bg-white focus:outline-none transition-colors h-32 ${
-                errors.services ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
-              }`}
-            >
-              {serviceOptions.map((option) => (
-                <option
-                  key={option}
-                  value={option}
-                  onMouseDown={(event) => {
-                    event.preventDefault();
-                    const exists = data.services.includes(option);
-                    const updated = exists
-                      ? data.services.filter((service) => service !== option)
-                      : [...data.services, option];
-                    handleMultiSelectChange('services', updated);
-                  }}
-                >
-                  {option}
-                </option>
-              ))}
-            </select>
+            {isMobile ? (
+              <div className={`space-y-2 p-4 border-2 rounded-lg ${
+                errors.services ? 'border-red-500' : 'border-slate-300'
+              }`}>
+                {serviceOptions.map((option) => (
+                  <label key={option} className="flex items-center gap-3 cursor-pointer p-2 hover:bg-slate-50 rounded">
+                    <input
+                      type="checkbox"
+                      checked={data.services.includes(option)}
+                      onChange={(e) => {
+                        const updated = e.target.checked
+                          ? [...data.services, option]
+                          : data.services.filter((service) => service !== option);
+                        handleMultiSelectChange('services', updated);
+                      }}
+                      className="w-5 h-5 text-red-600 border-slate-300 rounded"
+                    />
+                    <span className="text-base text-slate-900">{option}</span>
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <select
+                multiple
+                value={data.services}
+                onChange={() => {}}
+                className={`w-full px-4 py-3 text-lg border-2 rounded-lg bg-white focus:outline-none transition-colors h-32 ${
+                  errors.services ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
+                }`}
+              >
+                {serviceOptions.map((option) => (
+                  <option
+                    key={option}
+                    value={option}
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      const exists = data.services.includes(option);
+                      const updated = exists
+                        ? data.services.filter((service) => service !== option)
+                        : [...data.services, option];
+                      handleMultiSelectChange('services', updated);
+                    }}
+                  >
+                    {option}
+                  </option>
+                ))}
+              </select>
+            )}
             {errors.services && <p className="text-red-500 text-sm mt-2">{errors.services}</p>}
           </div>
 
@@ -537,31 +571,54 @@ function Section8({ data, onUpdate, errors = {} }: Section8Props) {
 
         <div>
           <label className="block text-lg font-semibold text-slate-900 mb-3">Restaurant Categories</label>
-          <select
-            multiple
-            value={data.categories}
-            onChange={() => {}}
-            className={`w-full px-4 py-3 text-lg border-2 rounded-lg bg-white focus:outline-none transition-colors h-32 ${
-              errors.categories ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
-            }`}
-          >
-            {categoryOptions.map((option) => (
-              <option
-                key={option}
-                value={option}
-                onMouseDown={(event) => {
-                  event.preventDefault();
-                  const exists = data.categories.includes(option);
-                  const updated = exists
-                    ? data.categories.filter((category) => category !== option)
-                    : [...data.categories, option];
-                  handleMultiSelectChange('categories', updated);
-                }}
-              >
-                {option}
-              </option>
-            ))}
-          </select>
+          {isMobile ? (
+            <div className={`space-y-2 p-4 border-2 rounded-lg ${
+              errors.categories ? 'border-red-500' : 'border-slate-300'
+            }`}>
+              {categoryOptions.map((option) => (
+                <label key={option} className="flex items-center gap-3 cursor-pointer p-2 hover:bg-slate-50 rounded">
+                  <input
+                    type="checkbox"
+                    checked={data.categories.includes(option)}
+                    onChange={(e) => {
+                      const updated = e.target.checked
+                        ? [...data.categories, option]
+                        : data.categories.filter((category) => category !== option);
+                      handleMultiSelectChange('categories', updated);
+                    }}
+                    className="w-5 h-5 text-red-600 border-slate-300 rounded"
+                  />
+                  <span className="text-base text-slate-900">{option}</span>
+                </label>
+              ))}
+            </div>
+          ) : (
+            <select
+              multiple
+              value={data.categories}
+              onChange={() => {}}
+              className={`w-full px-4 py-3 text-lg border-2 rounded-lg bg-white focus:outline-none transition-colors h-32 ${
+                errors.categories ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
+              }`}
+            >
+              {categoryOptions.map((option) => (
+                <option
+                  key={option}
+                  value={option}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    const exists = data.categories.includes(option);
+                    const updated = exists
+                      ? data.categories.filter((category) => category !== option)
+                      : [...data.categories, option];
+                    handleMultiSelectChange('categories', updated);
+                  }}
+                >
+                  {option}
+                </option>
+              ))}
+            </select>
+          )}
           {errors.categories && <p className="text-red-500 text-sm mt-2">{errors.categories}</p>}
         </div>
       </div>
