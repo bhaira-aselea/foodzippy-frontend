@@ -16,6 +16,9 @@ interface RegistrationFormProps {
   onPrevious: () => void;
   onSubmit: () => void;
   sectionErrors?: { [key: number]: any };
+  onAgentLogin: (username: string, password: string) => Promise<void>;
+  isAgentAuthenticated: boolean;
+  agentLoginError?: string;
 }
 
 function RegistrationForm({
@@ -26,6 +29,9 @@ function RegistrationForm({
   onPrevious,
   onSubmit,
   sectionErrors = {},
+  onAgentLogin,
+  isAgentAuthenticated,
+  agentLoginError,
 }: RegistrationFormProps) {
   const currentErrors = sectionErrors[currentSection] || {};
 
@@ -85,9 +91,22 @@ function RegistrationForm({
             data={formData.section7}
             onUpdate={(data: any) => onUpdateSection('section7', data)}
             errors={currentErrors}
+            onAgentLogin={onAgentLogin}
+            isAgentAuthenticated={isAgentAuthenticated}
+            agentLoginError={agentLoginError}
           />
         );
       case 8:
+        if (!isAgentAuthenticated) {
+          return (
+            <div className="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-8 text-center">
+              <h3 className="text-2xl font-bold text-yellow-900 mb-3">Authentication Required</h3>
+              <p className="text-yellow-800">
+                Please complete agent authentication in Section 7 before accessing this section.
+              </p>
+            </div>
+          );
+        }
         return (
           <Section8
             data={formData.section8 as any}
@@ -116,7 +135,8 @@ function RegistrationForm({
         {currentSection < 8 && (
           <button
             onClick={onNext}
-            className="flex-1 px-6 py-3 bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold rounded-lg hover:from-red-600 hover:to-orange-600 transition-all transform hover:scale-105 active:scale-95"
+            disabled={currentSection === 7 && !isAgentAuthenticated}
+            className="flex-1 px-6 py-3 bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold rounded-lg hover:from-red-600 hover:to-orange-600 transition-all transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
           >
             Next
           </button>

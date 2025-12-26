@@ -47,7 +47,7 @@ export interface FormData {
     swiggyMonths: string;
   };
   section7: {
-    remarks: string;
+    agentName: string;
   };
   section8: {
     // 1. Restaurant Information
@@ -146,7 +146,7 @@ const initialFormData: FormData = {
     swiggyMonths: '',
   },
   section7: {
-    remarks: '',
+    agentName: '',
   },
   section8: {
     // 1. Restaurant Information
@@ -227,9 +227,47 @@ function FranchiseRegistration() {
   const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [showErrorToast, setShowErrorToast] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  
+  // Agent authentication state
+  const [isAgentAuthenticated, setIsAgentAuthenticated] = useState(false);
+  const [agentToken, setAgentToken] = useState<string | null>(null);
+  const [agentLoginError, setAgentLoginError] = useState<string>('');
 
   const handleStartRegistration = () => {
     setHasStarted(true);
+  };
+
+  const handleAgentLogin = async (username: string, password: string) => {
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      
+      const response = await fetch(`${apiUrl}/api/agents/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setAgentToken(result.token);
+        setIsAgentAuthenticated(true);
+        setAgentLoginError('');
+        
+        // Store token in localStorage for persistence
+        localStorage.setItem('agentToken', result.token);
+      } else {
+        const errorMsg = result.message || 'Invalid username or password';
+        setAgentLoginError(errorMsg);
+        throw new Error(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error.message || 'Login failed. Please try again.';
+      setAgentLoginError(errorMsg);
+      throw error;
+    }
   };
 
   const handleUpdateSection = (section: keyof FormData, data: any) => {
@@ -548,6 +586,9 @@ function FranchiseRegistration() {
       
       const response = await fetch(`${apiUrl}/api/vendors/register`, {
         method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${agentToken}`,
+        },
         body: payload,
       });
 
@@ -606,12 +647,12 @@ function FranchiseRegistration() {
               Step {currentSection} of 8
             </p>
           </div>
-          {/* <button
+          <button
             onClick={handleFillTestData}
             className="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
           >
             Fill Test Data
-          </button> */}
+          </button>
         </div>
       </div>
 
@@ -637,6 +678,9 @@ function FranchiseRegistration() {
           onPrevious={handlePreviousSection}
           onSubmit={handleSubmit}
           sectionErrors={sectionErrors}
+          onAgentLogin={handleAgentLogin}
+          isAgentAuthenticated={isAgentAuthenticated}
+          agentLoginError={agentLoginError}
         />
       </div>
 
