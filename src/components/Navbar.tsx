@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, MapPin } from 'lucide-react';
 
 interface NavbarProps {
@@ -8,6 +8,8 @@ interface NavbarProps {
 }
 
 function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Background colors (RED first, YELLOW second)
@@ -64,12 +66,12 @@ function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
               Our Story
             </button>
 
-            <a
-              href="#services"
+            <button
+              onClick={() => navigate('/service-registration')}
               className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300 font-medium`}
             >
               Services
-            </a>
+            </button>
 
             <a
               href="#restaurants"
@@ -132,9 +134,15 @@ function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
               Our Story
             </button>
 
-            <a href="#services" className="block px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium">
+            <button
+              onClick={() => {
+                navigate('/service-registration');
+                setIsMobileMenuOpen(false);
+              }}
+              className="block w-full text-left px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium"
+            >
               Services
-            </a>
+            </button>
 
             <a href="#restaurants" className="block px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium">
               Restaurants

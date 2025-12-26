@@ -37,12 +37,13 @@ function Section7({ data, onUpdate, errors = {}, onAgentLogin, isAgentAuthentica
     setIsLoggingIn(true);
     try {
       await onAgentLogin(username, password);
+      // Success - reset form
       setShowLoginForm(false);
       setUsername('');
       setPassword('');
+      setIsLoggingIn(false);
     } catch (error) {
-      // Error handled by parent
-    } finally {
+      // Error handled by parent, but ensure we reset loading state
       setIsLoggingIn(false);
     }
   };

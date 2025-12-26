@@ -12,6 +12,13 @@ import WhatWeOffer from './components/WhatWeOffer';
 import HowItWorks from './components/HowItWorks';
 import FranchiseFormModal from './components/FranchiseFormModal';
 import FranchiseRegistration from './pages/FranchiseRegistration';
+import ServiceRegistration from './pages/ServiceRegistration';
+// Agent Pages
+import AgentDashboard from './pages/agent/AgentDashboard';
+import AgentAttendance from './pages/agent/AgentAttendance';
+import AgentVendorForm from './pages/agent/AgentVendorForm';
+import AgentRequests from './pages/agent/AgentRequests';
+import AgentProfile from './pages/agent/AgentProfile';
 
 function HomePage() {
   const [isStoryPanelOpen, setIsStoryPanelOpen] = useState(false);
@@ -51,6 +58,14 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/vendor-registration" element={<FranchiseRegistration />} />
+        <Route path="/service-registration" element={<ServiceRegistration />} />
+        
+        {/* Agent Routes */}
+        <Route path="/agent/dashboard" element={<AgentDashboard />} />
+        <Route path="/agent/attendance" element={<AgentAttendance />} />
+        <Route path="/agent/vendor-form" element={<AgentVendorForm />} />
+        <Route path="/agent/requests" element={<AgentRequests />} />
+        <Route path="/agent/profile" element={<AgentProfile />} />
       </Routes>
     </Router>
   );
