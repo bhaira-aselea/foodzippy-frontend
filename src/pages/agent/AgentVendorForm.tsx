@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import Section8 from '../../components/franchise/sections/Section8';
+import VendorReviewSection, { ReviewData } from '../../components/VendorReviewSection';
 import SuccessToast from '../../components/SuccessToast';
 import ErrorToast from '../../components/ErrorToast';
 
@@ -65,7 +66,7 @@ function AgentVendorForm() {
     services: [],
     isPureVeg: false,
     isPopular: false,
-    deliveryChargeType: 'Fixed',
+    deliveryChargeType: 'fixed',
     fixedCharge: '',
     dynamicCharge: '',
     storeCharge: '',
@@ -92,7 +93,15 @@ function AgentVendorForm() {
     categories: [],
   });
 
+  const [reviewData, setReviewData] = useState<ReviewData>({
+    followUpDate: '',
+    convincingStatus: '',
+    behavior: '',
+    audioUrl: '',
+  });
+
   const [errors, setErrors] = useState<any>({});
+  const [reviewErrors, setReviewErrors] = useState<any>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [showErrorToast, setShowErrorToast] = useState(false);
@@ -109,20 +118,26 @@ function AgentVendorForm() {
     });
   };
 
+  const updateReviewData = (data: Partial<ReviewData>) => {
+    setReviewData((prev) => ({ ...prev, ...data }));
+    // Clear errors for updated fields
+    const updatedFields = Object.keys(data);
+    setReviewErrors((prev: any) => {
+      const newErrors = { ...prev };
+      updatedFields.forEach(field => delete newErrors[field]);
+      return newErrors;
+    });
+  };
+
   const validateForm = (): boolean => {
     const newErrors: any = {};
 
+    // Only 3 fields are mandatory for vendor basic info
     if (!formData.restaurantName.trim()) {
       newErrors.restaurantName = 'Restaurant name is required';
     }
-    if (!formData.mobileNumber.trim()) {
-      newErrors.mobileNumber = 'Mobile number is required';
-    }
-    if (!formData.loginEmail.trim()) {
-      newErrors.loginEmail = 'Login email is required';
-    }
-    if (!formData.loginPassword.trim()) {
-      newErrors.loginPassword = 'Login password is required';
+    if (!formData.restaurantImage) {
+      newErrors.restaurantImage = 'Restaurant image is required';
     }
     if (!formData.fullAddress.trim()) {
       newErrors.fullAddress = 'Full address is required';
@@ -135,10 +150,33 @@ function AgentVendorForm() {
     return Object.keys(newErrors).length === 0;
   };
 
+  const validateReview = (): boolean => {
+    const newErrors: any = {};
+
+    if (!reviewData.followUpDate) {
+      newErrors.followUpDate = 'Follow-up date is required';
+    }
+    if (!reviewData.convincingStatus) {
+      newErrors.convincingStatus = 'Convincing status is required';
+    }
+    if (!reviewData.behavior) {
+      newErrors.behavior = 'Behavior selection is required';
+    }
+
+    setReviewErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async () => {
-    if (!validateForm()) {
-      setErrorMessage('Please fill all required fields');
+    // Validate both vendor form and review section
+    const isVendorValid = validateForm();
+    const isReviewValid = validateReview();
+
+    if (!isVendorValid || !isReviewValid) {
+      setErrorMessage('Please fill all required fields in both sections');
       setShowErrorToast(true);
+      // Scroll to first error
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -160,17 +198,20 @@ function AgentVendorForm() {
         submitData.append('restaurantImage', formData.restaurantImage);
       }
 
-      // Add all other fields
+      // Add all vendor fields
       Object.keys(formData).forEach((key) => {
         if (key !== 'restaurantImage') {
           const value = (formData as any)[key];
           if (Array.isArray(value)) {
             submitData.append(key, JSON.stringify(value));
-          } else if (value !== null && value !== undefined) {
+          } else if (value !== null && value !== undefined && value !== '') {
             submitData.append(key, value.toString());
           }
         }
       });
+
+      // Add review data as JSON string
+      submitData.append('review', JSON.stringify(reviewData));
 
       const response = await fetch(`${apiUrl}/api/vendors/register`, {
         method: 'POST',
@@ -228,24 +269,49 @@ function AgentVendorForm() {
       </div>
 
       {/* Form Content */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        {/* Vendor Basic Info Section */}
         <div className="bg-white rounded-2xl shadow-lg p-8 border border-slate-200">
+          <div className="border-b-2 border-slate-200 pb-3 mb-6">
+            <h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
+              <span className="bg-green-600 text-white px-3 py-1 rounded-lg text-sm">STEP 1</span>
+              Restaurant Information
+            </h2>
+            <p className="text-slate-600 mt-2">
+              <span className="text-red-500 font-semibold">Required:</span> Restaurant Name, Image, and Address
+              <br />
+              <span className="text-slate-500">Fill other fields if you have the information</span>
+            </p>
+          </div>
+          
           <Section8
             data={formData}
             onUpdate={updateFormData}
             errors={errors}
           />
+        </div>
 
-          {/* Submit Button */}
-          <div className="mt-8 pt-6 border-t border-slate-200">
-            <button
-              onClick={handleSubmit}
-              disabled={isSubmitting}
-              className="w-full bg-green-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-700 transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed text-lg"
-            >
-              {isSubmitting ? 'Registering Vendor...' : 'Register Vendor'}
-            </button>
-          </div>
+        {/* Review Section */}
+        <div className="bg-white rounded-2xl shadow-lg p-8 border border-slate-200">
+          <VendorReviewSection
+            data={reviewData}
+            onUpdate={updateReviewData}
+            errors={reviewErrors}
+          />
+        </div>
+
+        {/* Submit Button */}
+        <div className="bg-white rounded-2xl shadow-lg p-6 border border-slate-200">
+          <button
+            onClick={handleSubmit}
+            disabled={isSubmitting}
+            className="w-full bg-green-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-700 transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed text-lg shadow-lg"
+          >
+            {isSubmitting ? 'Registering Vendor...' : 'Submit Vendor Registration'}
+          </button>
+          <p className="text-center text-sm text-slate-500 mt-3">
+            Please review all information before submitting
+          </p>
         </div>
       </div>
 
