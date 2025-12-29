@@ -9,6 +9,7 @@ import ErrorToast from '../components/ErrorToast';
 export interface ServiceFormData {
   section7: {
     agentName: string;
+    role?: 'agent' | 'employee';
   };
   section8: {
     // 1. Restaurant Information
@@ -89,6 +90,7 @@ function getInitialState(): ServiceFormData {
   return {
     section7: {
       agentName: '',
+      role: 'agent',
     },
     section8: {
       restaurantName: '',
@@ -158,12 +160,13 @@ function ServiceRegistration() {
     });
   };
 
-  const handleAgentLogin = async (username: string, password: string): Promise<void> => {
+  const handleAgentLogin = async (username: string, password: string, role: 'agent' | 'employee'): Promise<void> => {
     try {
       setAgentLoginError(undefined);
 
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/agents/login`, {
+      const endpoint = role === 'agent' ? '/api/users/agent/login' : '/api/users/employee/login';
+      const response = await fetch(`${apiUrl}${endpoint}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -179,12 +182,15 @@ function ServiceRegistration() {
       const data = await response.json();
 
       if (data.token) {
-        localStorage.setItem('agentToken', data.token);
+        const tokenKey = role === 'agent' ? 'agentToken' : 'employeeToken';
+        localStorage.setItem(tokenKey, data.token);
+        localStorage.setItem('userRole', role);
         setIsAgentAuthenticated(true);
         setAgentLoginError(undefined);
         
-        // Redirect to agent dashboard after successful login
-        navigate('/agent/dashboard');
+        // Redirect to appropriate dashboard after successful login
+        const dashboardRoute = role === 'agent' ? '/agent/dashboard' : '/employee/dashboard';
+        navigate(dashboardRoute);
       }
     } catch (error: any) {
       setAgentLoginError(error.message || 'Login failed. Please try again.');

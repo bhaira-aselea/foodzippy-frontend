@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft, LogIn, LogOut, Clock, MapPin, Calendar, Loader2 } from 'lucide-react';
 import SuccessToast from '../../components/SuccessToast';
 import ErrorToast from '../../components/ErrorToast';
@@ -26,6 +26,11 @@ interface AttendanceRecord {
 
 function AgentAttendance() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isEmployee = location.pathname.includes('/employee');
+  const role = isEmployee ? 'employee' : 'agent';
+  const tokenKey = isEmployee ? 'employeeToken' : 'agentToken';
+  
   const [todayAttendance, setTodayAttendance] = useState<any>(null);
   const [attendanceHistory, setAttendanceHistory] = useState<AttendanceRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +43,7 @@ function AgentAttendance() {
   const [statistics, setStatistics] = useState<any>({});
 
   useEffect(() => {
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) {
       navigate('/service-registration');
       return;
@@ -51,7 +56,7 @@ function AgentAttendance() {
   const fetchTodayAttendance = async (token: string) => {
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/agent/attendance/today`, {
+      const response = await fetch(`${apiUrl}/api/attendance/${role}/today`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -72,7 +77,7 @@ function AgentAttendance() {
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
       const response = await fetch(
-        `${apiUrl}/api/agent/attendance/my?month=${selectedMonth}&year=${selectedYear}`,
+        `${apiUrl}/api/attendance/${role}/my?month=${selectedMonth}&year=${selectedYear}`,
         {
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -165,7 +170,7 @@ function AgentAttendance() {
   };
 
   const handleCheckIn = async () => {
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) return;
 
     setActionLoading(true);
@@ -175,7 +180,7 @@ function AgentAttendance() {
       
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
-      const response = await fetch(`${apiUrl}/api/agent/attendance/check-in`, {
+      const response = await fetch(`${apiUrl}/api/attendance/${role}/check-in`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -204,7 +209,7 @@ function AgentAttendance() {
   };
 
   const handleCheckOut = async () => {
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) return;
 
     setActionLoading(true);
@@ -214,7 +219,7 @@ function AgentAttendance() {
       
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
-      const response = await fetch(`${apiUrl}/api/agent/attendance/check-out`, {
+      const response = await fetch(`${apiUrl}/api/attendance/${role}/check-out`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -277,6 +282,8 @@ function AgentAttendance() {
     );
   }
 
+  const dashboardRoute = isEmployee ? '/employee/dashboard' : '/agent/dashboard';
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Header */}
@@ -285,7 +292,7 @@ function AgentAttendance() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
               <button
-                onClick={() => navigate('/agent/dashboard')}
+                onClick={() => navigate(dashboardRoute)}
                 className="hover:opacity-80 transition-opacity cursor-pointer"
               >
                 <img 
@@ -297,7 +304,7 @@ function AgentAttendance() {
               <h1 className="text-2xl font-bold text-slate-900">Attendance</h1>
             </div>
             <button
-              onClick={() => navigate('/agent/dashboard')}
+              onClick={() => navigate(dashboardRoute)}
               className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
             >
               <span className="font-medium">Back to Dashboard</span>

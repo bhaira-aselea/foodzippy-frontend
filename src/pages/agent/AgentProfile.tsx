@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft, Camera, Mail, Calendar, Phone, User as UserIcon, Briefcase } from 'lucide-react';
 import SuccessToast from '../../components/SuccessToast';
 import ErrorToast from '../../components/ErrorToast';
@@ -12,13 +12,15 @@ interface AgentProfile {
   phone: string;
   dob: string | null;
   age: number | null;
-  agentType: string;
+  agentType?: string;
+  role?: string;
   profileImage: string;
   isActive: boolean;
 }
 
 function AgentProfile() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [profile, setProfile] = useState<AgentProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
@@ -27,6 +29,13 @@ function AgentProfile() {
   const [showErrorToast, setShowErrorToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   
+  // Detect role from route
+  const isEmployee = location.pathname.includes('/employee');
+  const role = isEmployee ? 'employee' : 'agent';
+  const tokenKey = isEmployee ? 'employeeToken' : 'agentToken';
+  const dashboardRoute = isEmployee ? '/employee/dashboard' : '/agent/dashboard';
+  const accentColor = isEmployee ? 'blue' : 'red';
+  
   // Editable fields
   const [email, setEmail] = useState('');
   const [dob, setDob] = useState('');
@@ -34,19 +43,19 @@ function AgentProfile() {
   const [imagePreview, setImagePreview] = useState<string>('');
 
   useEffect(() => {
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) {
       navigate('/service-registration');
       return;
     }
 
     fetchProfile(token);
-  }, [navigate]);
+  }, [navigate, tokenKey]);
 
   const fetchProfile = async (token: string) => {
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/agents/profile`, {
+      const response = await fetch(`${apiUrl}/api/users/${role}/profile`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -54,10 +63,10 @@ function AgentProfile() {
 
       if (response.ok) {
         const data = await response.json();
-        setProfile(data.agent);
-        setEmail(data.agent.email || '');
-        setDob(data.agent.dob ? data.agent.dob.split('T')[0] : '');
-        setImagePreview(data.agent.profileImage || '');
+        setProfile(data.user);
+        setEmail(data.user.email || '');
+        setDob(data.user.dob ? data.user.dob.split('T')[0] : '');
+        setImagePreview(data.user.profileImage || '');
       }
     } catch (error) {
       console.error('Failed to fetch profile:', error);
@@ -81,7 +90,7 @@ function AgentProfile() {
   };
 
   const handleSave = async () => {
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) return;
 
     setSaving(true);
@@ -97,7 +106,7 @@ function AgentProfile() {
         formData.append('profileImage', profileImage);
       }
 
-      const response = await fetch(`${apiUrl}/api/agents/profile`, {
+      const response = await fetch(`${apiUrl}/api/users/${role}/profile`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -108,10 +117,10 @@ function AgentProfile() {
       const data = await response.json();
 
       if (response.ok) {
-        setProfile(data.agent);
-        setEmail(data.agent.email || '');
-        setDob(data.agent.dob ? data.agent.dob.split('T')[0] : '');
-        setImagePreview(data.agent.profileImage || '');
+        setProfile(data.user);
+        setEmail(data.user.email || '');
+        setDob(data.user.dob ? data.user.dob.split('T')[0] : '');
+        setImagePreview(data.user.profileImage || '');
         setProfileImage(null);
         setEditing(false);
         setToastMessage('Profile updated successfully!');
@@ -161,7 +170,7 @@ function AgentProfile() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
               <button
-                onClick={() => navigate('/agent/dashboard')}
+                onClick={() => navigate(dashboardRoute)}
                 className="hover:opacity-80 transition-opacity cursor-pointer"
               >
                 <img 
@@ -173,8 +182,8 @@ function AgentProfile() {
               <h1 className="text-2xl font-bold text-slate-900">My Profile</h1>
             </div>
             <button
-              onClick={() => navigate('/agent/dashboard')}
-              className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
+              onClick={() => navigate(dashboardRoute)}
+              className={`flex items-center gap-2 text-slate-600 hover:text-${accentColor}-600 transition-colors`}
             >
               <span className="font-medium">Back to Dashboard</span>
               <ChevronLeft size={24} />
@@ -187,7 +196,7 @@ function AgentProfile() {
         {/* Profile Card */}
         <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
           {/* Header Section with Profile Image */}
-          <div className="bg-gradient-to-r from-red-500 to-orange-500 h-32"></div>
+          <div className={`bg-gradient-to-r ${isEmployee ? 'from-blue-500 to-cyan-500' : 'from-red-500 to-orange-500'} h-32`}></div>
           
           <div className="px-8 pb-8">
             <div className="flex flex-col md:flex-row gap-6 -mt-16">
@@ -208,7 +217,7 @@ function AgentProfile() {
                 </div>
                 
                 {editing && (
-                  <label className="absolute bottom-0 right-0 bg-red-600 p-2 rounded-full cursor-pointer hover:bg-red-700 transition-colors shadow-lg">
+                  <label className={`absolute bottom-0 right-0 bg-${accentColor}-600 p-2 rounded-full cursor-pointer hover:bg-${accentColor}-700 transition-colors shadow-lg`}>
                     <Camera className="w-5 h-5 text-white" />
                     <input
                       type="file"
@@ -232,9 +241,11 @@ function AgentProfile() {
                   }`}>
                     {profile.isActive ? 'Active' : 'Inactive'}
                   </span>
-                  <span className="px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-700">
-                    {profile.agentType}
-                  </span>
+                  {profile.role && (
+                    <span className="px-3 py-1 rounded-full text-sm font-semibold bg-purple-100 text-purple-700">
+                      {profile.role.charAt(0).toUpperCase() + profile.role.slice(1)}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -243,7 +254,7 @@ function AgentProfile() {
                 {!editing ? (
                   <button
                     onClick={() => setEditing(true)}
-                    className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-semibold"
+                    className={`px-6 py-2 bg-${accentColor}-600 text-white rounded-lg hover:bg-${accentColor}-700 transition-colors font-semibold`}
                   >
                     Edit Profile
                   </button>
@@ -294,7 +305,7 @@ function AgentProfile() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-red-500"
+                      className={`w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-${accentColor}-500`}
                       placeholder="Enter email"
                     />
                   ) : (
@@ -327,7 +338,7 @@ function AgentProfile() {
                       type="date"
                       value={dob}
                       onChange={(e) => setDob(e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-red-500"
+                      className={`w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-${accentColor}-500`}
                     />
                   ) : (
                     <div className="px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-lg text-slate-900">
@@ -354,14 +365,14 @@ function AgentProfile() {
                   <p className="text-xs text-slate-500 mt-1">Calculated from DOB</p>
                 </div>
 
-                {/* Agent Type (Read-only) */}
+                {/* Role (Read-only) */}
                 <div>
                   <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
                     <Briefcase size={16} />
-                    Agent Type
+                    Role
                   </label>
                   <div className="px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-lg text-slate-600">
-                    {profile.agentType}
+                    {profile.role ? profile.role.charAt(0).toUpperCase() + profile.role.slice(1) : 'Not specified'}
                   </div>
                   <p className="text-xs text-slate-500 mt-1">Read-only</p>
                 </div>

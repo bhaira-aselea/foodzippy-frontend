@@ -10,7 +10,7 @@ interface ServiceRegistrationFormProps {
   onPrevious: () => void;
   onSubmit: () => void;
   sectionErrors?: { [key: number]: any };
-  onAgentLogin: (username: string, password: string) => Promise<void>;
+  onAgentLogin: (username: string, password: string, role: 'agent' | 'employee') => Promise<void>;
   isAgentAuthenticated: boolean;
   agentLoginError?: string;
 }

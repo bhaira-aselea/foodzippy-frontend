@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import Section8 from '../../components/franchise/sections/Section8';
 import SuccessToast from '../../components/SuccessToast';
@@ -47,6 +47,11 @@ interface Section8Data {
 
 function AgentVendorForm() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isEmployee = location.pathname.includes('/employee');
+  const tokenKey = isEmployee ? 'employeeToken' : 'agentToken';
+  const dashboardRoute = isEmployee ? '/employee/dashboard' : '/agent/dashboard';
+  
   const [formData, setFormData] = useState<Section8Data>({
     restaurantName: '',
     restaurantImage: null,
@@ -137,7 +142,7 @@ function AgentVendorForm() {
       return;
     }
 
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) {
       navigate('/service-registration');
       return;
@@ -182,7 +187,7 @@ function AgentVendorForm() {
 
       setShowSuccessToast(true);
       setTimeout(() => {
-        navigate('/agent/requests');
+        navigate(isEmployee ? '/employee/requests' : '/agent/requests');
       }, 2000);
     } catch (error: any) {
       setErrorMessage(error.message || 'Failed to register vendor. Please try again.');
@@ -200,7 +205,7 @@ function AgentVendorForm() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
               <button
-                onClick={() => navigate('/agent/dashboard')}
+                onClick={() => navigate(dashboardRoute)}
                 className="hover:opacity-80 transition-opacity cursor-pointer"
               >
                 <img 
@@ -212,7 +217,7 @@ function AgentVendorForm() {
               <h1 className="text-2xl font-bold text-slate-900">Register Vendor</h1>
             </div>
             <button
-              onClick={() => navigate('/agent/dashboard')}
+              onClick={() => navigate(dashboardRoute)}
               className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
             >
               <span className="font-medium">Back to Dashboard</span>

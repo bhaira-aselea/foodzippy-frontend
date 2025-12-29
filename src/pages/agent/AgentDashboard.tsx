@@ -49,7 +49,7 @@ function AgentDashboard() {
   const fetchAgentProfile = async (token: string) => {
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/agents/profile`, {
+      const response = await fetch(`${apiUrl}/api/users/agent/profile`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -57,7 +57,7 @@ function AgentDashboard() {
 
       if (response.ok) {
         const data = await response.json();
-        setAgentName(data.agent.name);
+        setAgentName(data.user.name);
       }
     } catch (error) {
       console.error('Failed to fetch profile:', error);
@@ -67,7 +67,7 @@ function AgentDashboard() {
   const fetchTodayAttendance = async (token: string) => {
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/agent/attendance/today`, {
+      const response = await fetch(`${apiUrl}/api/attendance/agent/today`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -89,14 +89,14 @@ function AgentDashboard() {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
       
       // Fetch attendance statistics (current month)
-      const attendanceResponse = await fetch(`${apiUrl}/api/agent/attendance/my`, {
+      const attendanceResponse = await fetch(`${apiUrl}/api/attendance/agent/my`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
       });
 
       // Fetch vendors count
-      const vendorsResponse = await fetch(`${apiUrl}/api/agents/vendors`, {
+      const vendorsResponse = await fetch(`${apiUrl}/api/users/agent/vendors`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },

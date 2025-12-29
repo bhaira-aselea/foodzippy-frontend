@@ -19,6 +19,8 @@ import AgentAttendance from './pages/agent/AgentAttendance';
 import AgentVendorForm from './pages/agent/AgentVendorForm';
 import AgentRequests from './pages/agent/AgentRequests';
 import AgentProfile from './pages/agent/AgentProfile';
+// Employee Pages (use same components with different routes)
+import EmployeeDashboard from './pages/agent/EmployeeDashboard';
 
 function HomePage() {
   const [isStoryPanelOpen, setIsStoryPanelOpen] = useState(false);
@@ -66,6 +68,13 @@ function App() {
         <Route path="/agent/vendor-form" element={<AgentVendorForm />} />
         <Route path="/agent/requests" element={<AgentRequests />} />
         <Route path="/agent/profile" element={<AgentProfile />} />
+        
+        {/* Employee Routes */}
+        <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
+        <Route path="/employee/attendance" element={<AgentAttendance />} />
+        <Route path="/employee/vendor-form" element={<AgentVendorForm />} />
+        <Route path="/employee/requests" element={<AgentRequests />} />
+        <Route path="/employee/profile" element={<AgentProfile />} />
       </Routes>
     </Router>
   );

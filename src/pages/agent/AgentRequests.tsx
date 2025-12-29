@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft, Edit, Clock, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import SuccessToast from '../../components/SuccessToast';
 import ErrorToast from '../../components/ErrorToast';
@@ -20,6 +20,12 @@ interface Vendor {
 
 function AgentRequests() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isEmployee = location.pathname.includes('/employee');
+  const role = isEmployee ? 'employee' : 'agent';
+  const tokenKey = isEmployee ? 'employeeToken' : 'agentToken';
+  const dashboardRoute = isEmployee ? '/employee/dashboard' : '/agent/dashboard';
+  
   const [vendors, setVendors] = useState<Vendor[]>([]);
   const [loading, setLoading] = useState(true);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
@@ -28,7 +34,7 @@ function AgentRequests() {
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
   useEffect(() => {
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) {
       navigate('/service-registration');
       return;
@@ -40,7 +46,7 @@ function AgentRequests() {
   const fetchVendors = async (token: string) => {
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/agents/vendors`, {
+      const response = await fetch(`${apiUrl}/api/users/${role}/vendors`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -60,14 +66,14 @@ function AgentRequests() {
   };
 
   const handleRequestEdit = async (vendorId: string) => {
-    const token = localStorage.getItem('agentToken');
+    const token = localStorage.getItem(tokenKey);
     if (!token) return;
 
     setActionLoading(vendorId);
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
       const response = await fetch(
-        `${apiUrl}/api/agents/vendors/${vendorId}/request-edit`,
+        `${apiUrl}/api/users/${role}/vendors/${vendorId}/request-edit`,
         {
           method: 'POST',
           headers: {
@@ -139,7 +145,7 @@ function AgentRequests() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
               <button
-                onClick={() => navigate('/agent/dashboard')}
+                onClick={() => navigate(dashboardRoute)}
                 className="hover:opacity-80 transition-opacity cursor-pointer"
               >
                 <img 
@@ -151,7 +157,7 @@ function AgentRequests() {
               <h1 className="text-2xl font-bold text-slate-900">My Requests</h1>
             </div>
             <button
-              onClick={() => navigate('/agent/dashboard')}
+              onClick={() => navigate(dashboardRoute)}
               className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
             >
               <span className="font-medium">Back to Dashboard</span>
