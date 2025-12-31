@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { api, FormSection } from '../../utils/api';
 import DynamicFormField from '../../components/DynamicFormField';
@@ -10,6 +10,9 @@ import ErrorToast from '../../components/ErrorToast';
 
 export default function DynamicVendorForm() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isEmployee = location.pathname.includes('/employee');
+  const dashboardRoute = isEmployee ? '/employee/dashboard' : '/agent/dashboard';
   const [formConfig, setFormConfig] = useState<FormSection[]>([]);
   const [formData, setFormData] = useState<Record<string, any>>({});
   const [reviewData, setReviewData] = useState<Record<string, any>>({});
@@ -175,7 +178,7 @@ export default function DynamicVendorForm() {
       
       // Navigate immediately instead of waiting
       setTimeout(() => {
-        navigate('/agent/dashboard', { replace: true });
+        navigate(dashboardRoute, { replace: true });
       }, 1500);
     } catch (error: any) {
       console.error('Submission error:', error);
@@ -210,19 +213,32 @@ export default function DynamicVendorForm() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-4">
+      <div className="bg-white shadow-md sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-8">
+              <button
+                onClick={() => navigate(dashboardRoute)}
+                className="hover:opacity-80 transition-opacity cursor-pointer"
+              >
+                <img 
+                  src="/Foodzippy_Final_1-removebg-preview.png" 
+                  alt="Foodzippy Logo" 
+                  className="h-24 w-auto"
+                />
+              </button>
+              <h1 className="text-2xl font-bold text-slate-900">Vendor Registration</h1>
+            </div>
             <button
-              onClick={() => navigate('/agent/dashboard')}
-              className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+              onClick={() => navigate(dashboardRoute)}
+              className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
             >
-              <ChevronLeft className="w-5 h-5" />
               <span className="font-medium">Back to Dashboard</span>
+              <ChevronLeft size={24} />
             </button>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

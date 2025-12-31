@@ -70,7 +70,7 @@ function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
               onClick={() => navigate('/service-registration')}
               className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300 font-medium`}
             >
-              Services
+              Vendor Register
             </button>
 
             <a
@@ -141,7 +141,7 @@ function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
               }}
               className="block w-full text-left px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium"
             >
-              Services
+              Vendor Register
             </button>
 
             <a href="#restaurants" className="block px-3 py-2 text-white hover:bg-yellow-500 rounded-md font-medium">
