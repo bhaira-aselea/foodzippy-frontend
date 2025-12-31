@@ -170,8 +170,9 @@ export default function DynamicVendorForm() {
       };
       submitFormData.append('review', JSON.stringify(reviewPayload));
 
-      // Submit
-      const response = await api.registerVendor(submitFormData);
+      // Submit with correct role to ensure proper token is used
+      const role = isEmployee ? 'employee' : 'agent';
+      const response = await api.registerVendor(submitFormData, role);
       console.log('Vendor registered:', response);
 
       setShowSuccessToast(true);

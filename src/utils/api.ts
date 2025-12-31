@@ -42,15 +42,31 @@ export interface FormConfigResponse {
 }
 
 class ApiClient {
-  private getAuthToken(): string | null {
-    return localStorage.getItem('agentToken') || localStorage.getItem('employeeToken');
+  private getAuthToken(role?: 'agent' | 'employee'): string | null {
+    // If role is specified, get the specific token
+    if (role === 'agent') {
+      return localStorage.getItem('agentToken');
+    }
+    if (role === 'employee') {
+      return localStorage.getItem('employeeToken');
+    }
+    
+    // If no role specified, check URL to determine which token to use
+    const currentPath = window.location.pathname;
+    if (currentPath.includes('/employee')) {
+      return localStorage.getItem('employeeToken');
+    }
+    
+    // Default: try employee token first (most recent login), then agent token
+    return localStorage.getItem('employeeToken') || localStorage.getItem('agentToken');
   }
 
   private async request<T>(
     endpoint: string,
-    options: RequestInit = {}
+    options: RequestInit = {},
+    role?: 'agent' | 'employee'
   ): Promise<T> {
-    const token = this.getAuthToken();
+    const token = this.getAuthToken(role);
     
     const headers: Record<string, string> = {
       ...(options.headers as Record<string, string>),
@@ -89,11 +105,11 @@ class ApiClient {
   }
 
   // Vendor Registration API
-  async registerVendor(formData: FormData): Promise<any> {
+  async registerVendor(formData: FormData, role?: 'agent' | 'employee'): Promise<any> {
     return this.request('/api/vendors/register', {
       method: 'POST',
       body: formData,
-    });
+    }, role);
   }
 
   // Cloudinary Upload (for voice recordings)

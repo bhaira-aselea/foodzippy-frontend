@@ -132,6 +132,7 @@ function AgentDashboard() {
 
   const handleLogout = () => {
     localStorage.removeItem('agentToken');
+    localStorage.removeItem('userRole');
     navigate('/');
   };
 

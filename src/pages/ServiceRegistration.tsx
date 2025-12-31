@@ -183,6 +183,12 @@ function ServiceRegistration() {
 
       if (data.token) {
         const tokenKey = role === 'agent' ? 'agentToken' : 'employeeToken';
+        const otherTokenKey = role === 'agent' ? 'employeeToken' : 'agentToken';
+        
+        // Clear the other role's token to prevent token conflicts
+        localStorage.removeItem(otherTokenKey);
+        
+        // Set the current user's token
         localStorage.setItem(tokenKey, data.token);
         localStorage.setItem('userRole', role);
         setIsAgentAuthenticated(true);

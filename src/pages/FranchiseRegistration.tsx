@@ -256,6 +256,9 @@ function FranchiseRegistration() {
         setIsAgentAuthenticated(true);
         setAgentLoginError('');
         
+        // Clear employee token to prevent token conflicts
+        localStorage.removeItem('employeeToken');
+        
         // Store token in localStorage for persistence
         localStorage.setItem('agentToken', result.token);
       } else {
