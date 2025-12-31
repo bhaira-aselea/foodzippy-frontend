@@ -102,7 +102,7 @@ function Footer() {
               <li><a href="#" className="text-gray-400 hover:text-yellow-500 transition-colors">Subscription Tiffin</a></li>
               <li><a href="#" className="text-gray-400 hover:text-yellow-500 transition-colors">Food Pickup</a></li>
               <li><a href="#" className="text-gray-400 hover:text-yellow-500 transition-colors">Drive Through</a></li>
-              <li><button onClick={() => navigate('/vendor-registration')} className="text-gray-400 hover:text-yellow-500 transition-colors">Vender Register</button></li>
+              
             </ul>
           </div>
 

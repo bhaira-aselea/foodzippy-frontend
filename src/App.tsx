@@ -16,7 +16,7 @@ import ServiceRegistration from './pages/ServiceRegistration';
 // Agent Pages
 import AgentDashboard from './pages/agent/AgentDashboard';
 import AgentAttendance from './pages/agent/AgentAttendance';
-import AgentVendorForm from './pages/agent/AgentVendorForm';
+import DynamicVendorForm from './pages/agent/DynamicVendorForm';
 import AgentRequests from './pages/agent/AgentRequests';
 import AgentProfile from './pages/agent/AgentProfile';
 // Employee Pages (use same components with different routes)
@@ -65,14 +65,14 @@ function App() {
         {/* Agent Routes */}
         <Route path="/agent/dashboard" element={<AgentDashboard />} />
         <Route path="/agent/attendance" element={<AgentAttendance />} />
-        <Route path="/agent/vendor-form" element={<AgentVendorForm />} />
+        <Route path="/agent/vendor-form" element={<DynamicVendorForm />} />
         <Route path="/agent/requests" element={<AgentRequests />} />
         <Route path="/agent/profile" element={<AgentProfile />} />
         
         {/* Employee Routes */}
         <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
         <Route path="/employee/attendance" element={<AgentAttendance />} />
-        <Route path="/employee/vendor-form" element={<AgentVendorForm />} />
+        <Route path="/employee/vendor-form" element={<DynamicVendorForm />} />
         <Route path="/employee/requests" element={<AgentRequests />} />
         <Route path="/employee/profile" element={<AgentProfile />} />
       </Routes>

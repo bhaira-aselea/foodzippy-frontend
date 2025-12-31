@@ -274,101 +274,7 @@ function FranchiseRegistration() {
     dispatch({ type: 'UPDATE_SECTION', section, data });
   };
 
-  const handleFillTestData = () => {
-    const testData: FormData = {
-      section1: {
-        restaurantName: 'Test Pizza Palace',
-        restaurantAddress: '123 Main Street, Jaipur',
-        landmark: 'Near City Mall',
-        gstNumber: '22AAAAA0000A1Z5',
-        fssaiNumber: '12345678901234',
-        yearStarted: '2020',
-        avgOrdersPerDay: '50',
-      },
-      section2: {
-        ownerName: 'John Doe',
-        ownerEmail: 'johndoe@test.com',
-        ownerMobile: '9876543210',
-        additionalMobile: '9876543211',
-      },
-      section3: {
-        primaryContactName: 'Jane Smith',
-        primaryContactMobile: '9876543212',
-        alternateContactNumber: '9876543213',
-        preferredOrderMethod: 'phone',
-        nextFollowUpDate: '2025-12-30',
-      },
-      section4: {
-        documentSubmissionMethod: 'email',
-      },
-      section5: {
-        accountHolderName: 'John Doe',
-        bankAccountNumber: '1234567890',
-        bankName: 'HDFC Bank',
-        ifscCode: 'HDFC0001234',
-      },
-      section6: {
-        zomatoListed: 'yes',
-        zomatoMonths: '12',
-        swiggyListed: 'yes',
-        swiggyMonths: '10',
-        remarks: 'Test restaurant for development purposes',
-      },
-      section7: {
-        agentName: 'Test Agent',
-      },
-      section8: {
-        restaurantName: 'Test Pizza Palace',
-        restaurantImage: null,
-        restaurantStatus: 'active',
-        rating: '4.5',
-        approxDeliveryTime: '30-40 mins',
-        approxPriceForTwo: '500',
-        certificateCode: 'CERT123456',
-        mobileNumber: '9876543210',
-        shortDescription: 'Best pizza in town with authentic Italian flavors',
-        services: ['Delivery', 'Dine-In', 'Takeaway'],
-        isPureVeg: false,
-        isPopular: true,
-        deliveryChargeType: 'fixed',
-        fixedCharge: '30',
-        dynamicCharge: '',
-        storeCharge: '10',
-        deliveryRadius: '5',
-        minimumOrderPrice: '200',
-        commissionRate: '15',
-        bankName: 'HDFC Bank',
-        bankCode: 'HDFC0001234',
-        recipientName: 'John Doe',
-        accountNumber: '1234567890',
-        paypalId: 'test@paypal.com',
-        upiId: 'test@upi',
-        searchLocation: 'Jaipur, Rajasthan',
-        fullAddress: '123 Main Street, Jaipur, Rajasthan 302001',
-        pincode: '302001',
-        landmark: 'Near City Mall',
-        latitude: '26.9124',
-        longitude: '75.7873',
-        city: 'Jaipur',
-        state: 'Rajasthan',
-        mapType: 'roadmap',
-        loginEmail: 'admin@testpizza.com',
-        loginPassword: 'Test@123',
-        categories: ['North Indian', 'Fast Food', 'Desserts'],
-      },
-    };
-
-    // Fill all sections
-    Object.keys(testData).forEach((section) => {
-      dispatch({ 
-        type: 'UPDATE_SECTION', 
-        section: section as keyof FormData, 
-        data: testData[section as keyof FormData] 
-      });
-    });
-
-    alert('✅ Test data filled! You can now navigate through all sections.');
-  };
+  
 
   const validateCurrentSection = (): boolean => {
     let errors = {};
@@ -647,12 +553,7 @@ function FranchiseRegistration() {
               Step {currentSection} of 8
             </p>
           </div>
-          <button
-            onClick={handleFillTestData}
-            className="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            Fill Test Data
-          </button>
+         
         </div>
       </div>
 
