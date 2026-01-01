@@ -134,6 +134,21 @@ class ApiClient {
 
     return data.secure_url;
   }
+
+  // Get single vendor for editing
+  async getMyVendorById(vendorId: string, role?: 'agent' | 'employee'): Promise<any> {
+    const rolePrefix = role || (window.location.pathname.includes('/employee') ? 'employee' : 'agent');
+    return this.request(`/api/users/${rolePrefix}/vendors/${vendorId}`, {}, role);
+  }
+
+  // Update vendor
+  async updateMyVendor(vendorId: string, formData: FormData, role?: 'agent' | 'employee'): Promise<any> {
+    const rolePrefix = role || (window.location.pathname.includes('/employee') ? 'employee' : 'agent');
+    return this.request(`/api/users/${rolePrefix}/vendors/${vendorId}`, {
+      method: 'PUT',
+      body: formData,
+    }, role);
+  }
 }
 
 export const api = new ApiClient();

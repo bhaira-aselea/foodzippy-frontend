@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ChevronLeft, Edit, Clock, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import { ChevronLeft, Edit, Clock, CheckCircle, AlertCircle } from 'lucide-react';
 import SuccessToast from '../../components/SuccessToast';
 import ErrorToast from '../../components/ErrorToast';
 
@@ -235,10 +235,18 @@ function AgentRequests() {
                         )}
                         
                         {vendor.editApproved && (
-                          <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-300 flex items-center gap-1">
+                          <button
+                            onClick={() => {
+                              const route = isEmployee 
+                                ? `/employee/vendor/${vendor._id}/edit`
+                                : `/agent/vendor/${vendor._id}/edit`;
+                              navigate(route);
+                            }}
+                            className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-300 flex items-center gap-1 hover:bg-blue-200 hover:border-blue-400 transition-colors cursor-pointer"
+                          >
                             <CheckCircle size={12} />
                             Can Edit
-                          </span>
+                          </button>
                         )}
                       </div>
 
