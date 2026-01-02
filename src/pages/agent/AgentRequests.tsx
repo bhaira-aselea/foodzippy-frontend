@@ -281,7 +281,7 @@ function AgentRequests() {
               <h3 className="text-xl font-bold text-slate-900 mb-2">No Vendors Yet</h3>
               <p className="text-slate-600 mb-6">You haven't registered any vendors yet.</p>
               <button
-                onClick={() => navigate('/agent/vendor-form')}
+                onClick={() => navigate('/agent/vendor-type')}
                 className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-semibold"
               >
                 Register Your First Vendor

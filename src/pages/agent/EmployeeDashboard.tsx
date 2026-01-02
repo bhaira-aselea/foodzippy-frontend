@@ -158,7 +158,7 @@ function EmployeeDashboard({ role = 'employee' }: EmployeeDashboardProps) {
       title: 'Vendor Form',
       description: 'Register new vendors and restaurants',
       icon: FileText,
-      route: '/employee/vendor-form',
+      route: '/employee/vendor-type',
       color: 'text-green-600',
       bgColor: 'bg-green-50',
     },

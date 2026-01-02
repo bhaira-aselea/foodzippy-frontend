@@ -13,6 +13,12 @@ export default function DynamicVendorForm() {
   const location = useLocation();
   const isEmployee = location.pathname.includes('/employee');
   const dashboardRoute = isEmployee ? '/employee/dashboard' : '/agent/dashboard';
+  const typeSelectionRoute = isEmployee ? '/employee/vendor-type' : '/agent/vendor-type';
+  
+  // Get vendor type from navigation state
+  const vendorType = location.state?.vendorType || 'restaurant';
+  const vendorTypeName = location.state?.vendorTypeName || 'Restaurant';
+  
   const [formConfig, setFormConfig] = useState<FormSection[]>([]);
   const [formData, setFormData] = useState<Record<string, any>>({});
   const [reviewData, setReviewData] = useState<Record<string, any>>({});
@@ -26,13 +32,19 @@ export default function DynamicVendorForm() {
   const [mapType, setMapType] = useState<'roadmap' | 'satellite'>('roadmap');
 
   useEffect(() => {
+    // If no vendor type selected, redirect to type selection
+    if (!location.state?.vendorType) {
+      navigate(typeSelectionRoute, { replace: true });
+      return;
+    }
     loadFormConfig();
-  }, []);
+  }, [vendorType]);
 
   const loadFormConfig = async () => {
     try {
       setLoading(true);
-      const response = await api.getFormConfig();
+      // Pass vendor type to get dynamic labels
+      const response = await api.getFormConfig(undefined, vendorType);
       console.log('Form config loaded:', response);
       setFormConfig(response.data);
     } catch (error: any) {
@@ -152,8 +164,11 @@ export default function DynamicVendorForm() {
       if (formData.restaurantImage) {
         submitFormData.append('restaurantImage', formData.restaurantImage);
       } else {
-        throw new Error('Restaurant image is required');
+        throw new Error(`${vendorTypeName} image is required`);
       }
+
+      // Add vendor type
+      submitFormData.append('vendorType', vendorType);
 
       // Add all other form data as JSON
       const formDataPayload: Record<string, any> = {};
@@ -228,7 +243,7 @@ export default function DynamicVendorForm() {
                   className="h-24 w-auto"
                 />
               </button>
-              <h1 className="text-2xl font-bold text-slate-900">Vendor Registration</h1>
+              <h1 className="text-2xl font-bold text-slate-900">{vendorTypeName} Registration</h1>
             </div>
             <button
               onClick={() => navigate(dashboardRoute)}
@@ -244,9 +259,9 @@ export default function DynamicVendorForm() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Vendor Registration</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{vendorTypeName} Registration</h1>
           <p className="text-gray-600 mt-2">
-            {currentStep === 1 ? 'Fill in restaurant details' : 'Complete review and follow-up information'}
+            {currentStep === 1 ? `Fill in ${vendorTypeName.toLowerCase()} details` : 'Complete review and follow-up information'}
           </p>
         </div>
 
@@ -258,7 +273,7 @@ export default function DynamicVendorForm() {
             }`}>
               {currentStep === 1 ? '1' : '✓'}
             </div>
-            <span className="font-medium">Restaurant Details</span>
+            <span className="font-medium">{vendorTypeName} Details</span>
           </div>
           <div className="flex-1 h-0.5 bg-gray-300"></div>
           <div className={`flex items-center gap-2 ${currentStep === 2 ? 'text-[#ff6b35]' : 'text-gray-400'}`}>

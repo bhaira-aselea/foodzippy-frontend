@@ -195,11 +195,9 @@ function AgentProfile() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Profile Card */}
         <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-          {/* Header Section with Profile Image */}
-          <div className={`bg-gradient-to-r ${isEmployee ? 'from-blue-500 to-cyan-500' : 'from-red-500 to-orange-500'} h-32`}></div>
-          
-          <div className="px-8 pb-8">
-            <div className="flex flex-col md:flex-row gap-6 -mt-16">
+          {/* Header Section with Profile Image and Info */}
+          <div className={`bg-gradient-to-r ${isEmployee ? 'from-blue-500 to-cyan-500' : 'from-red-500 to-orange-500'} px-8 pt-12 pb-8`}>
+            <div className="flex flex-col md:flex-row gap-6 items-start">
               {/* Profile Image */}
               <div className="relative">
                 <div className="w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-slate-200">
@@ -217,8 +215,8 @@ function AgentProfile() {
                 </div>
                 
                 {editing && (
-                  <label className={`absolute bottom-0 right-0 bg-${accentColor}-600 p-2 rounded-full cursor-pointer hover:bg-${accentColor}-700 transition-colors shadow-lg`}>
-                    <Camera className="w-5 h-5 text-white" />
+                  <label className="absolute bottom-0 right-0 bg-white p-2 rounded-full cursor-pointer hover:bg-slate-100 transition-colors shadow-lg">
+                    <Camera className={`w-5 h-5 ${isEmployee ? 'text-blue-600' : 'text-red-600'}`} />
                     <input
                       type="file"
                       accept="image/*"
@@ -230,9 +228,9 @@ function AgentProfile() {
               </div>
 
               {/* Basic Info */}
-              <div className="flex-1 pt-4">
-                <h2 className="text-3xl font-bold text-slate-900">{profile.name}</h2>
-                <p className="text-slate-600 mt-1">@{profile.username}</p>
+              <div className="flex-1">
+                <h2 className="text-3xl font-bold text-white">{profile.name}</h2>
+                <p className="text-white/80 mt-1 text-lg">@{profile.username}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
                     profile.isActive 
@@ -242,7 +240,7 @@ function AgentProfile() {
                     {profile.isActive ? 'Active' : 'Inactive'}
                   </span>
                   {profile.role && (
-                    <span className="px-3 py-1 rounded-full text-sm font-semibold bg-purple-100 text-purple-700">
+                    <span className="px-3 py-1 rounded-full text-sm font-semibold bg-white/90 text-blue-700">
                       {profile.role.charAt(0).toUpperCase() + profile.role.slice(1)}
                     </span>
                   )}
@@ -254,7 +252,7 @@ function AgentProfile() {
                 {!editing ? (
                   <button
                     onClick={() => setEditing(true)}
-                    className={`px-6 py-2 bg-${accentColor}-600 text-white rounded-lg hover:bg-${accentColor}-700 transition-colors font-semibold`}
+                    className="px-6 py-2 bg-white text-blue-600 rounded-lg hover:bg-slate-50 transition-colors font-semibold shadow-md"
                   >
                     Edit Profile
                   </button>
@@ -270,7 +268,7 @@ function AgentProfile() {
                     <button
                       onClick={handleCancel}
                       disabled={saving}
-                      className="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition-colors font-semibold"
+                      className="px-6 py-2 bg-white text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-semibold"
                     >
                       Cancel
                     </button>
@@ -278,6 +276,9 @@ function AgentProfile() {
                 )}
               </div>
             </div>
+          </div>
+
+          <div className="px-8 pb-8">
 
             {/* Profile Details */}
             <div className="mt-8 space-y-6">

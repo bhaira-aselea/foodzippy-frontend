@@ -15,6 +15,8 @@ export interface FormField {
   isActive: boolean;
   isSystemField: boolean;
   helpText?: string;
+  vendorTypes?: string[];
+  labelTemplate?: string;
   validation?: {
     minLength?: number;
     maxLength?: number;
@@ -34,6 +36,18 @@ export interface FormSection {
   isActive: boolean;
   visibleTo: string[];
   fields: FormField[];
+  vendorTypes?: string[];
+  labelTemplate?: string;
+}
+
+export interface VendorType {
+  _id: string;
+  name: string;
+  slug: string;
+  description: string;
+  icon: string;
+  isActive: boolean;
+  order: number;
 }
 
 export interface FormConfigResponse {
@@ -99,9 +113,18 @@ class ApiClient {
   }
 
   // Form Configuration API
-  async getFormConfig(visibleTo?: string): Promise<FormConfigResponse> {
-    const queryString = visibleTo ? `?visibleTo=${visibleTo}` : '';
-    return this.request<FormConfigResponse>(`/api/form/config${queryString}`);
+  async getFormConfig(visibleTo?: string, vendorType?: string): Promise<FormConfigResponse> {
+    const params = new URLSearchParams();
+    if (visibleTo) params.append('visibleTo', visibleTo);
+    if (vendorType) params.append('vendorType', vendorType);
+    const queryString = params.toString();
+    return this.request<FormConfigResponse>(`/api/form/config${queryString ? `?${queryString}` : ''}`);
+  }
+
+  // Vendor Types API
+  async getVendorTypes(activeOnly: boolean = true): Promise<{ success: boolean; data: VendorType[] }> {
+    const queryString = activeOnly ? '?activeOnly=true' : '';
+    return this.request(`/api/vendor-types${queryString}`);
   }
 
   // Vendor Registration API

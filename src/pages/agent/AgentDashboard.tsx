@@ -151,7 +151,7 @@ function AgentDashboard() {
       title: 'Vendor Form',
       description: 'Register new vendors and restaurants',
       icon: FileText,
-      route: '/agent/vendor-form',
+      route: '/agent/vendor-type',
       color: 'text-green-600',
       bgColor: 'bg-green-50',
     },
