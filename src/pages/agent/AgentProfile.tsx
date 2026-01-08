@@ -10,6 +10,7 @@ interface AgentProfile {
   username: string;
   email: string;
   phone: string;
+  alternatePhone?: string;
   dob: string | null;
   age: number | null;
   agentType?: string;
@@ -324,6 +325,18 @@ function AgentProfile() {
                   </label>
                   <div className="px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-lg text-slate-600">
                     {profile.phone || 'Not provided'}
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1">Read-only</p>
+                </div>
+
+                {/* Alternate Phone (Read-only) */}
+                <div>
+                  <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
+                    <Phone size={16} />
+                    Alternate Phone Number
+                  </label>
+                  <div className="px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-lg text-slate-600">
+                    {profile.alternatePhone || 'Not provided'}
                   </div>
                   <p className="text-xs text-slate-500 mt-1">Read-only</p>
                 </div>
