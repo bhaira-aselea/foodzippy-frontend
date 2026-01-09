@@ -172,6 +172,99 @@ class ApiClient {
       body: formData,
     }, role);
   }
+
+  // Agent/Employee Earnings API
+  async getMyEarnings(
+    params?: { startDate?: string; endDate?: string },
+    role?: 'agent' | 'employee'
+  ): Promise<{
+    success: boolean;
+    earnings: {
+      totalEarned: number;
+      pending: number;
+      paid: number;
+      vendorCount: number;
+    };
+    summary: {
+      category: string;
+      visits: number;
+      visitAmount: number;
+      followups: number;
+      followupAmount: number;
+      onboardings: number;
+      onboardingAmount: number;
+      total: number;
+    }[];
+  }> {
+    const searchParams = new URLSearchParams();
+    if (params?.startDate) searchParams.append('startDate', params.startDate);
+    if (params?.endDate) searchParams.append('endDate', params.endDate);
+    const queryString = searchParams.toString();
+    return this.request(`/api/payments/agent/earnings${queryString ? `?${queryString}` : ''}`, {}, role);
+  }
+
+  // Agent/Employee Payments List
+  async getMyPayments(
+    params?: { status?: string; page?: number; limit?: number },
+    role?: 'agent' | 'employee'
+  ): Promise<{
+    success: boolean;
+    payments: Array<{
+      _id: string;
+      vendorId: string;
+      vendorName: string;
+      category: string;
+      paymentType: string;
+      amount: number;
+      paymentStatus: string;
+      paidAt?: string;
+      createdAt: string;
+    }>;
+    pagination: {
+      page: number;
+      limit: number;
+      total: number;
+      pages: number;
+    };
+  }> {
+    const searchParams = new URLSearchParams();
+    if (params?.status) searchParams.append('status', params.status);
+    if (params?.page) searchParams.append('page', params.page.toString());
+    if (params?.limit) searchParams.append('limit', params.limit.toString());
+    const queryString = searchParams.toString();
+    return this.request(`/api/payments/agent/payments${queryString ? `?${queryString}` : ''}`, {}, role);
+  }
+
+  // Agent Follow-ups
+  async getMyFollowUps(role?: 'agent' | 'employee'): Promise<{
+    success: boolean;
+    followups: Array<{
+      _id: string;
+      restaurantName: string;
+      paymentCategory: string;
+      visitStatus: string;
+      followUpDate?: string;
+      secondFollowUpDate?: string;
+      ownerName?: string;
+      mobileNumber: string;
+      fullAddress: string;
+      createdAt: string;
+    }>;
+  }> {
+    return this.request('/api/payments/agent/followups', {}, role);
+  }
+
+  // Update Follow-up Status
+  async updateFollowUpStatus(
+    vendorId: string,
+    updateData: { status: string; notes?: string },
+    role?: 'agent' | 'employee'
+  ): Promise<{ success: boolean; message: string }> {
+    return this.request(`/api/payments/agent/followups/${vendorId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(updateData),
+    }, role);
+  }
 }
 
 export const api = new ApiClient();

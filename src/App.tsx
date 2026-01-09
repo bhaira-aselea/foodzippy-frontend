@@ -21,6 +21,8 @@ import DynamicVendorForm from './pages/agent/DynamicVendorForm';
 import VendorEditForm from './pages/agent/VendorEditForm';
 import AgentRequests from './pages/agent/AgentRequests';
 import AgentProfile from './pages/agent/AgentProfile';
+import AgentEarnings from './pages/agent/AgentEarnings';
+import AgentFollowUps from './pages/agent/AgentFollowUps';
 // Employee Pages (use same components with different routes)
 import EmployeeDashboard from './pages/agent/EmployeeDashboard';
 
@@ -72,6 +74,8 @@ function App() {
         <Route path="/agent/vendor/:id/edit" element={<VendorEditForm />} />
         <Route path="/agent/requests" element={<AgentRequests />} />
         <Route path="/agent/profile" element={<AgentProfile />} />
+        <Route path="/agent/earnings" element={<AgentEarnings role="agent" />} />
+        <Route path="/agent/follow-ups" element={<AgentFollowUps role="agent" />} />
         
         {/* Employee Routes */}
         <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
@@ -81,6 +85,8 @@ function App() {
         <Route path="/employee/vendor/:id/edit" element={<VendorEditForm />} />
         <Route path="/employee/requests" element={<AgentRequests />} />
         <Route path="/employee/profile" element={<AgentProfile />} />
+        <Route path="/employee/earnings" element={<AgentEarnings role="employee" />} />
+        <Route path="/employee/follow-ups" element={<AgentFollowUps role="employee" />} />
       </Routes>
     </Router>
   );
