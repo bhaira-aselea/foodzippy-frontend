@@ -30,6 +30,7 @@ export default function AgentFollowUps({ role }: AgentFollowUpsProps) {
   const [isUpdating, setIsUpdating] = useState(false);
   const [updateStatus, setUpdateStatus] = useState('');
   const [updateNotes, setUpdateNotes] = useState('');
+  const [nextFollowUpDate, setNextFollowUpDate] = useState('');
   const [showNotification, setShowNotification] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState('');
 
@@ -73,17 +74,28 @@ export default function AgentFollowUps({ role }: AgentFollowUpsProps) {
     setSelectedFollowUp(followup);
     setUpdateStatus('');
     setUpdateNotes('');
+    setNextFollowUpDate('');
     setIsModalOpen(true);
   };
 
   const handleUpdateStatus = async () => {
     if (!selectedFollowUp || !updateStatus) return;
 
+    // Validate date if scheduling 2nd follow-up
+    if (updateStatus === 'followup-2nd-scheduled' && !nextFollowUpDate) {
+      showSuccessNotification('❌ Please select a follow-up date');
+      return;
+    }
+
     try {
       setIsUpdating(true);
       const response = await api.updateFollowUpStatus(
         selectedFollowUp._id,
-        { status: updateStatus, notes: updateNotes },
+        { 
+          status: updateStatus, 
+          notes: updateNotes,
+          nextFollowUpDate: nextFollowUpDate || undefined 
+        },
         role
       );
       if (response.success) {
@@ -453,6 +465,25 @@ export default function AgentFollowUps({ role }: AgentFollowUpsProps) {
                   </label>
                 ))}
               </div>
+
+              {/* Next Follow-up Date (Only for "Schedule 2nd Follow-up") */}
+              {updateStatus === 'followup-2nd-scheduled' && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Next Follow-up Date <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    value={nextFollowUpDate}
+                    onChange={(e) => setNextFollowUpDate(e.target.value)}
+                    min={new Date().toISOString().split('T')[0]}
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                  <p className="text-xs text-gray-500 mt-1">
+                    When should the next follow-up visit happen?
+                  </p>
+                </div>
+              )}
 
               {/* Notes */}
               <div>

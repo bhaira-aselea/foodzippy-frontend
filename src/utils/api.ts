@@ -257,7 +257,7 @@ class ApiClient {
   // Update Follow-up Status
   async updateFollowUpStatus(
     vendorId: string,
-    updateData: { status: string; notes?: string },
+    updateData: { status: string; notes?: string; nextFollowUpDate?: string },
     role?: 'agent' | 'employee'
   ): Promise<{ success: boolean; message: string }> {
     return this.request(`/api/payments/agent/followups/${vendorId}`, {
