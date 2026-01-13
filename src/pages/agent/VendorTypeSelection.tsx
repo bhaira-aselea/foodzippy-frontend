@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ChevronLeft, Store, Coffee, Building2, Cake, Candy, Loader2 } from 'lucide-react';
+import { ChevronLeft, Store, Coffee, Building2, Cake, Candy, Loader2, Utensils, UtensilsCrossed, Beer, Wine, GlassWater, Pizza, IceCream2, Soup, Music, PartyPopper, Drumstick, Leaf, Salad } from 'lucide-react';
 import { api, VendorType } from '../../utils/api';
 import ErrorToast from '../../components/ErrorToast';
 
@@ -12,7 +12,19 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   candy: Candy,
   'bread-slice': Cake,
   'candy-cane': Candy,
-  utensils: Store,
+  utensils: Utensils,
+  utensilsCrossed: UtensilsCrossed,
+  beer: Beer,
+  wine: Wine,
+  glassWater: GlassWater,
+  pizza: Pizza,
+  iceCream: IceCream2,
+  soup: Soup,
+  music: Music,
+  partyPopper: PartyPopper,
+  drumstick: Drumstick,
+  leaf: Leaf,
+  salad: Salad,
 };
 
 const getIcon = (iconName: string) => {
@@ -74,26 +86,30 @@ export default function VendorTypeSelection() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img 
-              src="/foodzippy-logo.png" 
-              alt="Foodzippy" 
-              className="h-10 w-auto"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <h1 className="text-xl font-bold text-gray-900">Select Vendor Type</h1>
+      <header className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-8">
+              <button
+                onClick={() => navigate(dashboardRoute)}
+                className="hover:opacity-80 transition-opacity cursor-pointer"
+              >
+                <img 
+                  src="/Foodzippy_Final_1-removebg-preview.png" 
+                  alt="Foodzippy Logo" 
+                  className="h-24 w-auto"
+                />
+              </button>
+              <h1 className="text-2xl font-bold text-slate-900">Select Vendor Type</h1>
+            </div>
+            <button
+              onClick={() => navigate(dashboardRoute)}
+              className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
+            >
+              <span className="font-medium">Back to Dashboard</span>
+              <ChevronLeft size={24} />
+            </button>
           </div>
-          <button
-            onClick={() => navigate(dashboardRoute)}
-            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
-          >
-            <ChevronLeft className="w-5 h-5" />
-            Back to Dashboard
-          </button>
         </div>
       </header>
 

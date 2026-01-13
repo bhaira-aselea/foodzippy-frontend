@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Users, Briefcase } from 'lucide-react';
 
 interface Section7Data {
-  agentName: string;
   role?: 'agent' | 'employee';
 }
 
@@ -21,10 +20,6 @@ function Section7({ data, onUpdate, errors = {}, onAgentLogin, isAgentAuthentica
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
-
-  const handleChange = (value: string) => {
-    onUpdate({ agentName: value, role: selectedRole });
-  };
 
   const handleRoleSelect = (role: 'agent' | 'employee') => {
     setSelectedRole(role);
@@ -136,24 +131,6 @@ function Section7({ data, onUpdate, errors = {}, onAgentLogin, isAgentAuthentica
       </div>
 
       <div className="space-y-6">
-        <div>
-          <label className="block text-lg font-semibold text-slate-900 mb-3">
-            {selectedRole === 'agent' ? 'Agent Name' : 'Employee Name'} <span className="text-red-500">*</span>
-          </label>
-          <input
-            type="text"
-            value={data.agentName}
-            onChange={(e) => handleChange(e.target.value)}
-            placeholder={`Enter ${selectedRole} name`}
-            className={`w-full px-4 py-3 text-lg border-2 rounded-lg focus:outline-none transition-colors ${
-              errors.agentName ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-red-500'
-            }`}
-          />
-          {errors.agentName && (
-            <p className="text-red-500 text-sm mt-2">{errors.agentName}</p>
-          )}
-        </div>
-
         {/* User Login Section */}
         <div className={`border-2 rounded-lg p-6 ${
           selectedRole === 'agent' ? 'bg-red-50 border-red-200' : 'bg-blue-50 border-blue-200'

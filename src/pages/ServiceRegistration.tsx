@@ -8,7 +8,6 @@ import ErrorToast from '../components/ErrorToast';
 
 export interface ServiceFormData {
   section7: {
-    agentName: string;
     role?: 'agent' | 'employee';
   };
   section8: {
@@ -89,7 +88,6 @@ function formReducer(state: ServiceFormData, action: FormAction): ServiceFormDat
 function getInitialState(): ServiceFormData {
   return {
     section7: {
-      agentName: '',
       role: 'agent',
     },
     section8: {
@@ -209,10 +207,7 @@ function ServiceRegistration() {
 
     if (currentSection === 1) {
       // Validate section 7
-      if (!formData.section7.agentName.trim()) {
-        errors.agentName = 'Agent name is required';
-      }
-      
+
       if (!isAgentAuthenticated) {
         errors._general = 'Please login as agent to proceed';
       }
@@ -268,9 +263,6 @@ function ServiceRegistration() {
 
       // Create FormData for multipart/form-data
       const submitData = new FormData();
-
-      // Add section7 data
-      submitData.append('agentName', formData.section7.agentName);
 
       // Add section8 data
       if (formData.section8.restaurantImage) {

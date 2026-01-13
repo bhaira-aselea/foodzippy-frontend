@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  ClipboardCheck, 
   FileText, 
   List, 
   User, 
   LogOut,
-  Clock,
-  CheckCircle,
   Wallet,
   CalendarClock,
   IndianRupee
@@ -27,10 +24,7 @@ interface DashboardCard {
 function AgentDashboard() {
   const navigate = useNavigate();
   const [agentName, setAgentName] = useState<string>('');
-  const [todayAttendance, setTodayAttendance] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
-    daysPresent: 0,
     vendorsRegistered: 0,
     pendingRequests: 0,
     pendingEarnings: 0,
@@ -47,8 +41,6 @@ function AgentDashboard() {
 
     // Get agent profile
     fetchAgentProfile(token);
-    // Get today's attendance
-    fetchTodayAttendance(token);
     // Get dashboard statistics
     fetchDashboardStats(token);
   }, [navigate]);
@@ -71,37 +63,10 @@ function AgentDashboard() {
     }
   };
 
-  const fetchTodayAttendance = async (token: string) => {
-    try {
-      const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiUrl}/api/attendance/agent/today`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setTodayAttendance(data.attendance);
-      }
-    } catch (error) {
-      console.error('Failed to fetch attendance:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const fetchDashboardStats = async (token: string) => {
     try {
       const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
       
-      // Fetch attendance statistics (current month)
-      const attendanceResponse = await fetch(`${apiUrl}/api/attendance/agent/my`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-
       // Fetch vendors count
       const vendorsResponse = await fetch(`${apiUrl}/api/users/agent/vendors`, {
         headers: {
@@ -109,14 +74,8 @@ function AgentDashboard() {
         },
       });
 
-      let daysPresent = 0;
       let vendorsCount = 0;
       let pendingCount = 0;
-
-      if (attendanceResponse.ok) {
-        const attendanceData = await attendanceResponse.json();
-        daysPresent = attendanceData.statistics?.presentDays || 0;
-      }
 
       if (vendorsResponse.ok) {
         const vendorsData = await vendorsResponse.json();
@@ -128,7 +87,6 @@ function AgentDashboard() {
       }
 
       setStats({
-        daysPresent,
         vendorsRegistered: vendorsCount,
         pendingRequests: pendingCount,
         pendingEarnings: 0,
@@ -190,15 +148,6 @@ function AgentDashboard() {
 
   const dashboardCards: DashboardCard[] = [
     {
-      id: 'attendance',
-      title: 'Attendance',
-      description: 'Check-in, check-out and view attendance history',
-      icon: ClipboardCheck,
-      route: '/agent/attendance',
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50',
-    },
-    {
       id: 'vendor-form',
       title: 'Vendor Form',
       description: 'Register new vendors and restaurants',
@@ -249,7 +198,7 @@ function AgentDashboard() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Header */}
-      <div className="bg-white shadow-md sticky top-0 z-40">
+      <div className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
@@ -280,55 +229,6 @@ function AgentDashboard() {
           </div>
         </div>
       </div>
-
-      {/* Today's Attendance Status */}
-      {!loading && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className={`rounded-xl p-6 shadow-md border-2 ${
-            todayAttendance 
-              ? todayAttendance.checkOut 
-                ? 'bg-green-50 border-green-200' 
-                : 'bg-blue-50 border-blue-200'
-              : 'bg-yellow-50 border-yellow-200'
-          }`}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                {todayAttendance ? (
-                  todayAttendance.checkOut ? (
-                    <CheckCircle className="w-12 h-12 text-green-600" />
-                  ) : (
-                    <Clock className="w-12 h-12 text-blue-600" />
-                  )
-                ) : (
-                  <Clock className="w-12 h-12 text-yellow-600" />
-                )}
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900">
-                    {todayAttendance 
-                      ? todayAttendance.checkOut 
-                        ? 'Checked Out' 
-                        : 'Checked In'
-                      : 'Not Checked In Yet'}
-                  </h3>
-                  <p className="text-slate-600 text-sm">
-                    {todayAttendance 
-                      ? todayAttendance.checkOut 
-                        ? `Duration: ${Math.floor(todayAttendance.duration / 60)}h ${todayAttendance.duration % 60}m`
-                        : `Check-in time: ${new Date(todayAttendance.checkIn).toLocaleTimeString()}`
-                      : 'Please check in to start your day'}
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => navigate('/agent/attendance')}
-                className="px-6 py-2 bg-white text-slate-700 rounded-lg border-2 border-slate-200 hover:bg-slate-50 transition-colors font-semibold"
-              >
-                {todayAttendance ? 'View Details' : 'Check In Now'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Dashboard Cards */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -366,11 +266,7 @@ function AgentDashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <div className="bg-white rounded-2xl shadow-lg p-8 border border-slate-200">
           <h2 className="text-xl font-bold text-slate-900 mb-6">Quick Stats</h2>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <div className="text-center p-4 bg-blue-50 rounded-lg">
-              <p className="text-3xl font-bold text-blue-600">{stats.daysPresent}</p>
-              <p className="text-slate-600 text-sm mt-2">Days Present</p>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center p-4 bg-green-50 rounded-lg">
               <p className="text-3xl font-bold text-green-600">{stats.vendorsRegistered}</p>
               <p className="text-slate-600 text-sm mt-2">Vendors Registered</p>

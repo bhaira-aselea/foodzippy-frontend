@@ -229,7 +229,7 @@ export default function DynamicVendorForm() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       {/* Header */}
-      <div className="bg-white shadow-md sticky top-0 z-40">
+      <div className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">

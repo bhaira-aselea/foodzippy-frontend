@@ -68,7 +68,6 @@ function App() {
         
         {/* Agent Routes */}
         <Route path="/agent/dashboard" element={<AgentDashboard />} />
-        <Route path="/agent/attendance" element={<AgentAttendance />} />
         <Route path="/agent/vendor-type" element={<VendorTypeSelection />} />
         <Route path="/agent/vendor-form" element={<DynamicVendorForm />} />
         <Route path="/agent/vendor/:id/edit" element={<VendorEditForm />} />

@@ -125,36 +125,56 @@ export default function AgentEarnings({ role }: AgentEarningsProps) {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-6">
-        <div className="flex items-center gap-3 mb-4">
-          <button
-            onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
-            className="p-2 hover:bg-white/20 rounded-lg transition-colors"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <h1 className="text-xl font-bold">My Earnings</h1>
+      <div className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-8">
+              <button
+                onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
+                className="hover:opacity-80 transition-opacity cursor-pointer"
+              >
+                <img 
+                  src="/Foodzippy_Final_1-removebg-preview.png" 
+                  alt="Foodzippy Logo" 
+                  className="h-24 w-auto"
+                />
+              </button>
+              <h1 className="text-2xl font-bold text-slate-900">My Earnings</h1>
+            </div>
+            <button
+              onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
+              className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
+            >
+              <span className="font-medium">Back to Dashboard</span>
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          </div>
         </div>
-        
-        {/* Stats Cards */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-white/20 rounded-xl p-4">
-            <p className="text-white/80 text-sm">Total Earned</p>
-            <p className="text-2xl font-bold">{formatCurrency(earnings.totalEarned)}</p>
-          </div>
-          <div className="bg-white/20 rounded-xl p-4">
-            <p className="text-white/80 text-sm">Vendors</p>
-            <p className="text-2xl font-bold">{earnings.vendorCount}</p>
-          </div>
-          <div className="bg-yellow-500/30 rounded-xl p-4">
-            <p className="text-white/80 text-sm">Pending</p>
-            <p className="text-xl font-bold">{formatCurrency(earnings.pending)}</p>
-          </div>
-          <div className="bg-green-500/30 rounded-xl p-4">
-            <p className="text-white/80 text-sm">Paid</p>
-            <p className="text-xl font-bold">{formatCurrency(earnings.paid)}</p>
+      </div>
+
+      {/* Stats Summary */}
+      <div className="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Stats Cards */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-white/20 rounded-xl p-4">
+              <p className="text-white/80 text-sm">Total Earned</p>
+              <p className="text-2xl font-bold">{formatCurrency(earnings.totalEarned)}</p>
+            </div>
+            <div className="bg-white/20 rounded-xl p-4">
+              <p className="text-white/80 text-sm">Vendors</p>
+              <p className="text-2xl font-bold">{earnings.vendorCount}</p>
+            </div>
+            <div className="bg-yellow-500/30 rounded-xl p-4">
+              <p className="text-white/80 text-sm">Pending</p>
+              <p className="text-xl font-bold">{formatCurrency(earnings.pending)}</p>
+            </div>
+            <div className="bg-green-500/30 rounded-xl p-4">
+              <p className="text-white/80 text-sm">Paid</p>
+              <p className="text-xl font-bold">{formatCurrency(earnings.paid)}</p>
+            </div>
           </div>
         </div>
       </div>

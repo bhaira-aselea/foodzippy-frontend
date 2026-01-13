@@ -70,7 +70,7 @@ function Navbar({ onOpenStoryPanel, onOpenFranchiseForm }: NavbarProps) {
               onClick={() => navigate('/service-registration')}
               className={`${textColor} hover:${textColor} font-montserrat hover:bg-white/20 px-5 py-2 rounded-full transition-all duration-300 font-medium`}
             >
-              Vendor Register
+              Vendor Registration
             </button>
 
             <a

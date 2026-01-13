@@ -182,6 +182,35 @@ export default function AgentFollowUps({ role }: AgentFollowUpsProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-8">
+              <button
+                onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
+                className="hover:opacity-80 transition-opacity cursor-pointer"
+              >
+                <img 
+                  src="/Foodzippy_Final_1-removebg-preview.png" 
+                  alt="Foodzippy Logo" 
+                  className="h-24 w-auto"
+                />
+              </button>
+              <h1 className="text-2xl font-bold text-slate-900">My Follow-ups</h1>
+            </div>
+            <button
+              onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
+              className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"
+            >
+              <span className="font-medium">Back to Dashboard</span>
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
       {/* Professional Notification */}
       {showNotification && (
         <div className="fixed top-4 right-4 z-50 animate-slideIn">
@@ -207,68 +236,51 @@ export default function AgentFollowUps({ role }: AgentFollowUpsProps) {
         </div>
       )}
 
-      {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-6">
-        <div className="flex items-center gap-3 mb-2">
-          <button
-            onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
-            className="p-2 hover:bg-white/20 rounded-lg transition-colors"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <h1 className="text-xl font-bold">My Follow-ups</h1>
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Tabs */}
+        <div className="bg-white rounded-xl shadow-sm border mb-6">
+          <div className="flex">
+            <button
+              onClick={() => setActiveTab('pending')}
+              className={`flex-1 py-4 px-6 font-medium transition-colors relative ${
+                activeTab === 'pending'
+                  ? 'text-blue-600'
+                  : 'text-gray-500 hover:text-gray-700'
+              }`}
+            >
+              Pending Follow-ups
+              {pendingFollowups.length > 0 && (
+                <span className="ml-2 px-2 py-0.5 text-xs rounded-full bg-blue-100 text-blue-600">
+                  {pendingFollowups.length}
+                </span>
+              )}
+              {activeTab === 'pending' && (
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></div>
+              )}
+            </button>
+            <button
+              onClick={() => setActiveTab('history')}
+              className={`flex-1 py-4 px-6 font-medium transition-colors relative ${
+                activeTab === 'history'
+                  ? 'text-blue-600'
+                  : 'text-gray-500 hover:text-gray-700'
+              }`}
+            >
+              History
+              {historyFollowups.length > 0 && (
+                <span className="ml-2 px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600">
+                  {historyFollowups.length}
+                </span>
+              )}
+              {activeTab === 'history' && (
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></div>
+              )}
+            </button>
+          </div>
         </div>
-        <p className="text-white/80 text-sm ml-11">
-          Update vendor status after follow-up visits
-        </p>
-      </div>
 
-      {/* Tabs */}
-      <div className="bg-white border-b sticky top-0 z-10">
-        <div className="flex">
-          <button
-            onClick={() => setActiveTab('pending')}
-            className={`flex-1 py-4 px-6 font-medium transition-colors relative ${
-              activeTab === 'pending'
-                ? 'text-blue-600'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            Pending Follow-ups
-            {pendingFollowups.length > 0 && (
-              <span className="ml-2 px-2 py-0.5 text-xs rounded-full bg-blue-100 text-blue-600">
-                {pendingFollowups.length}
-              </span>
-            )}
-            {activeTab === 'pending' && (
-              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></div>
-            )}
-          </button>
-          <button
-            onClick={() => setActiveTab('history')}
-            className={`flex-1 py-4 px-6 font-medium transition-colors relative ${
-              activeTab === 'history'
-                ? 'text-blue-600'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            History
-            {historyFollowups.length > 0 && (
-              <span className="ml-2 px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600">
-                {historyFollowups.length}
-              </span>
-            )}
-            {activeTab === 'history' && (
-              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></div>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-4">
+        {/* Content */}
         {isLoading ? (
           <div className="flex justify-center py-8">
             <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
