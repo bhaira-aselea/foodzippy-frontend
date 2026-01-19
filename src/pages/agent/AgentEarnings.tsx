@@ -159,21 +159,21 @@ export default function AgentEarnings({ role }: AgentEarningsProps) {
         <div className="max-w-7xl mx-auto">
           {/* Stats Cards */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-white/20 rounded-xl p-4">
-              <p className="text-white/80 text-sm">Total Earned</p>
-              <p className="text-2xl font-bold">{formatCurrency(earnings.totalEarned)}</p>
+            <div className="bg-white rounded-xl p-4">
+              <p className="text-gray-600 text-sm">Total Earned</p>
+              <p className="text-2xl font-bold" style={{ color: '#FF263A' }}>{formatCurrency(earnings.totalEarned)}</p>
             </div>
-            <div className="bg-white/20 rounded-xl p-4">
-              <p className="text-white/80 text-sm">Vendors</p>
-              <p className="text-2xl font-bold">{earnings.vendorCount}</p>
+            <div className="bg-white rounded-xl p-4">
+              <p className="text-gray-600 text-sm">Vendors</p>
+              <p className="text-2xl font-bold" style={{ color: '#FF263A' }}>{earnings.vendorCount}</p>
             </div>
-            <div className="bg-yellow-500/30 rounded-xl p-4">
-              <p className="text-white/80 text-sm">Pending</p>
-              <p className="text-xl font-bold">{formatCurrency(earnings.pending)}</p>
+            <div className="bg-white rounded-xl p-4">
+              <p className="text-gray-600 text-sm">Pending</p>
+              <p className="text-xl font-bold" style={{ color: '#FF263A' }}>{formatCurrency(earnings.pending)}</p>
             </div>
-            <div className="bg-green-500/30 rounded-xl p-4">
-              <p className="text-white/80 text-sm">Paid</p>
-              <p className="text-xl font-bold">{formatCurrency(earnings.paid)}</p>
+            <div className="bg-white rounded-xl p-4">
+              <p className="text-gray-600 text-sm">Paid</p>
+              <p className="text-xl font-bold" style={{ color: '#FF263A' }}>{formatCurrency(earnings.paid)}</p>
             </div>
           </div>
         </div>
