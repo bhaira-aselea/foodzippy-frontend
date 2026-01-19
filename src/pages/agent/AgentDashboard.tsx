@@ -201,24 +201,24 @@ function AgentDashboard() {
       <div className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8">
-              <button
-                onClick={() => navigate('/agent/dashboard')}
-                className="hover:opacity-80 transition-opacity cursor-pointer"
-              >
-                <img 
-                  src="/Foodzippy_Final_1-removebg-preview.png" 
-                  alt="Foodzippy Logo" 
-                  className="h-24 w-auto"
-                />
-              </button>
-              <div>
-                <h1 className="text-2xl font-bold text-slate-900">Agent Dashboard</h1>
-                <p className="text-slate-600 mt-1">
-                  Welcome back, <span className="font-semibold text-red-600">{agentName || 'Agent'}</span>
-                </p>
-              </div>
+            <button
+              onClick={() => navigate('/agent/dashboard')}
+              className="hover:opacity-80 transition-opacity cursor-pointer"
+            >
+              <img 
+                src="/foodzip2.png" 
+                alt="Foodzippy Logo" 
+                className="h-24 w-auto"
+              />
+            </button>
+            
+            <div className="absolute left-1/2 transform -translate-x-1/2 text-center">
+              <h1 className="text-2xl font-bold text-slate-900">Agent Dashboard</h1>
+              <p className="text-slate-600 mt-1">
+                Welcome back, <span className="font-semibold text-red-600">{agentName || 'Agent'}</span>
+              </p>
             </div>
+            
             <button
               onClick={handleLogout}
               className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"

@@ -186,19 +186,19 @@ export default function AgentFollowUps({ role }: AgentFollowUpsProps) {
       <div className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8">
-              <button
-                onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
-                className="hover:opacity-80 transition-opacity cursor-pointer"
-              >
-                <img 
-                  src="/Foodzippy_Final_1-removebg-preview.png" 
-                  alt="Foodzippy Logo" 
-                  className="h-24 w-auto"
-                />
-              </button>
-              <h1 className="text-2xl font-bold text-slate-900">My Follow-ups</h1>
-            </div>
+            <button
+              onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
+              className="hover:opacity-80 transition-opacity cursor-pointer"
+            >
+              <img 
+                src="/foodzip2.png" 
+                alt="Foodzippy Logo" 
+                className="h-24 w-auto"
+              />
+            </button>
+            
+            <h1 className="text-2xl font-bold text-slate-900 absolute left-1/2 transform -translate-x-1/2">My Follow-ups</h1>
+            
             <button
               onClick={() => navigate(role === 'employee' ? '/employee/dashboard' : '/agent/dashboard')}
               className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors"

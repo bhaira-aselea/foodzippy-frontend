@@ -259,24 +259,24 @@ function EmployeeDashboard({ role = 'employee' }: EmployeeDashboardProps) {
       <div className="shadow-md sticky top-0 z-40" style={{ backgroundColor: '#F7C150' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8">
-              <button
-                onClick={() => navigate('/employee/dashboard')}
-                className="hover:opacity-80 transition-opacity cursor-pointer"
-              >
-                <img 
-                  src="/Foodzippy_Final_1-removebg-preview.png" 
-                  alt="Foodzippy Logo" 
-                  className="h-24 w-auto"
-                />
-              </button>
-              <div>
-                <h1 className="text-2xl font-bold text-slate-900">Employee Dashboard</h1>
-                <p className="text-slate-600 mt-1">
-                  Welcome back, <span className="font-semibold text-blue-600">{userName || 'Employee'}</span>
-                </p>
-              </div>
+            <button
+              onClick={() => navigate('/employee/dashboard')}
+              className="hover:opacity-80 transition-opacity cursor-pointer"
+            >
+              <img 
+                src="/foodzip2.png" 
+                alt="Foodzippy Logo" 
+                className="h-24 w-auto"
+              />
+            </button>
+            
+            <div className="absolute left-1/2 transform -translate-x-1/2 text-center">
+              <h1 className="text-2xl font-bold text-slate-900">Employee Dashboard</h1>
+              <p className="text-slate-600 mt-1">
+                Welcome back, <span className="font-semibold text-blue-600">{userName || 'Employee'}</span>
+              </p>
             </div>
+            
             <button
               onClick={handleLogout}
               className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
